@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Vincent Laux</title>
+<meta name="description" content="Informatikstudent an der TH Mannheim, sucht ab März 2027 einen Platz im Praxissemester.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="style.css?v=12">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="kopf"><div class="in">
+<nav aria-label="Seite"><a href="#problem">Problem</a><a href="#demo">Demo</a><a href="#projekt">Projekt</a><a href="#person">Zu mir</a><a href="#kontakt">Kontakt</a></nav>
+<h1>Vincent Laux</h1>
+<div class="schnur" id="schnur"><canvas aria-hidden="true"></canvas></div>
+<p class="note schnur-text">Aus Durcheinander wird Ordnung, darum geht es in meinem Projekt. <span class="maus">Ziehen Sie an der Schnur.</span><span class="finger">Tippen Sie die Schnur an.</span></p>
+<div class="intro">
+<div>
+<p class="gross">Ich studiere Informatik an der TH Mannheim und suche einen Platz für mein Praxissemester, am liebsten in einem KI&#8209;Projekt.</p>
+<p class="zuletzt">Zuletzt war ich Product Owner in einem Projekt für eine Versicherung. Unser Team kam auf <a href="#projekt">Platz 1 von 4</a>.</p>
+<div class="btns"><a class="btn" href="#demo">Demo ausprobieren</a><a class="btn o" href="#kontakt">Kontakt</a></div>
+</div>
+<dl class="liste">
+<div><dt>Zeitraum</dt><dd>Ab 1. März 2027, mindestens 100 Arbeitstage in Vollzeit</dd></div>
+<div><dt>Ort</dt><dd>Mannheim und Umgebung, Stuttgart oder Tübingen</dd></div>
+<div><dt>Sprachen</dt><dd>Deutsch als Muttersprache, Spanisch und Englisch auf C2</dd></div>
+</dl>
+</div>
+</div></header>
+<main>
+
+<section class="film" id="problem" aria-label="Vom Suchen zum Lösen"><div class="buehne" data-step="0"><div class="in">
+<div class="texte">
+<div class="t" data-n="0"><h2>Suchen statt Bearbeiten</h2><p>So sieht Sachbearbeitung oft aus: Jeder Fehler ist eine eigene Zeile. Man scrollt und scrollt.</p></div>
+<div class="t" data-n="1"><h2>Fenster über Fenster</h2><p>Für eine Korrektur gehen fünf Ansichten auf. Was in der vorigen stand, muss man sich merken.</p></div>
+<div class="t" data-n="2"><h2>Gleiches gehört zusammen</h2><p>64 Zeilen, aber nur vier Ursachen. Gebündelt sieht man, wo die Arbeit liegt.</p></div>
+<div class="t" data-n="3"><h2>Und jemand kennt den Weg</h2><p>Die Erfahrenen haben den Fehler längst gelöst. Also zeigt die Anwendung ihren Weg allen anderen.</p></div>
+</div>
+<div class="bild" aria-hidden="true">
+<div class="alt"><div class="alt-kopf"><span>Auftragsverwaltung 4.2</span><i></i><i></i><i></i></div><div class="alt-menue">Datei&ensp; Bearbeiten&ensp; Ansicht&ensp; Fenster&ensp; ?</div><div class="alt-innen"><ul><li class="an">Fehlerliste</li><li>Auftrag</li><li>Positionen</li><li>Kunde</li><li>Konditionen</li><li>Versand</li></ul><div class="alt-liste"><div class="alt-zeile kopfz"><span>Auftrag</span><span>Pos</span><span>Meldung</span><span>Status</span></div><div class="alt-lauf"><div id="alt-zeilen"></div></div></div></div><div class="alt-fuss">Fehlerliste: 64 Einträge</div></div>
+<div class="pops"></div>
+<div class="buendel">
+<div><b>24</b><span>Preis weicht ab<em>Hinweis: Preisliste prüfen, half schon 3-mal</em></span></div>
+<div><b>18</b><span>Lieferadresse unvollständig</span></div>
+<div><b>14</b><span>Artikelnummer unbekannt</span></div>
+<div><b>8</b><span>Menge nicht lieferbar</span></div>
+</div>
+<div class="striche"></div>
+</div>
+<p class="note quelle">Nachgebaut, alle Daten erfunden.</p>
+</div></div></section>
+
+<section class="band" id="demo"><div class="in">
+<h2>Bringen Sie der Demo etwas bei</h2>
+<p class="sub">Fünf Aufträge eines erfundenen Fahrradgroßhändlers hängen fest. Lösen Sie die ersten, dann hilft die Demo beim Rest. Dauert etwa eine Minute.</p>
+<div class="platz" id="platz">
+<div class="anleitung" id="anleitung"></div>
+<p class="wisch" id="wisch" hidden><span>Das alte System lässt sich wegwischen.</span> <button>Überspringen</button></p>
+<div class="fenster" id="fenster">
+<div class="leiste"><i></i><i></i><i></i><span>Auftragsprüfung</span></div>
+<div id="spiel"></div>
+<canvas aria-hidden="true"></canvas>
+</div>
+</div>
+<noscript><p class="note">Für die Demo muss JavaScript eingeschaltet sein.</p></noscript>
+<div class="meas">
+<div><h3>Stimmen solche Hinweise?</h3>
+<p>Das kommt darauf an, worauf man schaut. Zählt die Demo nur die Fehlerart, liegt sie oft daneben. Weiß sie auch, woher der Auftrag kommt, wird sie deutlich besser.</p>
+<button id="again">Neu messen</button>
+<details><summary>So wird gemessen</summary><p>Je Durchlauf lernt die Demo aus 150 erfundenen Fällen und wird an 300 neuen geprüft, 20 Durchläufe. Trefferquote: Anteil der richtigen unter allen Hinweisen. Abdeckung: Anteil der Fälle mit Hinweis. Die Daten sind so gebaut, dass die Herkunft oft eine Rolle spielt. Das zeigt den Mechanismus, keinen Nutzen im echten Betrieb. Dahinter steckt Zählen mit Schwellenwerten, kein trainiertes Modell.</p></details></div>
+<div id="res" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section class="band" id="projekt"><div class="in">
+<h2>Zwei Wochen vor Schluss fehlte uns die Idee</h2>
+<p class="sub">Softwareprojekt der TH Mannheim, Oktober bis Dezember 2026: Vier Teams lösen für eine Versicherung dasselbe alte Desktop-Programm ab. Wir sind zu fünft, haben zehn Wochen und 32 Anforderungen. Ich bin Product Owner.</p>
+<div class="weg-zeit" id="zeit">
+<ol>
+<li><time>2. Dezember</time><h3>Uns fehlt etwas Eigenes</h3><p>Das vierte Review ist vorbei, zwei Wochen bleiben noch. Unserer Anwendung fehlt eine Idee, die sie von den anderen unterscheidet.</p></li>
+<li><time>Die Tage danach</time><h3>Alles auf Anfang</h3><p>Wir sammeln im Team neue Ideen, unter Zeitdruck. Eigentlich ist für neue Funktionen schon Schluss.</p></li>
+<li><time>5. und 6. Dezember</time><h3>Ein Wochenende, ein Konzept</h3><p>Ich entwerfe die Smart-Tags und fange an, sie zu bauen: Die Anwendung lernt aus gelösten Fehlern und zeigt den Weg beim nächsten Mal. Hinter einem Schalter, damit das Vereinbarte stabil bleibt.</p></li>
+<li><time>16. Dezember</time><h3>Platz 1</h3><p>Die Smart-Tags sind Teil unserer Abschlusspräsentation. Unser Team belegt den ersten Platz.</p></li>
+</ol></div>
+<dl class="liste wer">
+<div><dt>Ich</dt><dd>Anforderungen, Prioritäten und die Abstimmung mit dem Auftraggeber. Dazu habe ich quer durch die Anwendung mitentwickelt. Die Idee für die Smart-Tags kam von mir.</dd></div>
+<div><dt>Das Team</dt><dd>Der größte Teil der Entwicklung und die Gestaltung. Über die Architektur haben wir gemeinsam entschieden. Der erste Platz gehört allen fünf.</dd></div>
+<div><dt>Die KI</dt><dd>Im Projekt habe ich mit Claude konzipiert und programmiert. Auch diese Seite hat Claude nach meinen Vorgaben gebaut. Sie enthält weder Code noch Daten oder Bilder aus dem Projekt.</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="person"><div class="in">
+<h2>Zu mir</h2>
+<ol class="orte">
+<li><b>Spanien</b><p>Hier bin ich zum Teil aufgewachsen und auf eine spanische Schule gegangen. Spanisch spreche ich deshalb auf C2-Niveau.</p></li>
+<li><b>Tübingen</b><p>Von Spanien ging es nach Tübingen. Dort habe ich mein Abitur gemacht.</p></li>
+<li><b>3M</b><p>Danach kam ein duales BWL-Studium. Zwei Jahre lang war ich in Marketing, HR und zentraler Planung im Einsatz.</p></li>
+<li><b>Mannheim</b><p>2024 bin ich in die Informatik gewechselt. Seitdem studiere ich an der TH, der Abschluss ist für 2028 geplant.</p></li>
+<li class="offen"><b>Bei Ihnen?</b><p>Ab März 2027. Ich will dorthin, wo KI das eigentliche Projekt ist, und technisch deutlich tiefer einsteigen als bisher.</p></li>
+</ol>
+<div class="neben">
+<img src="baustelle.webp" width="960" height="1200" loading="lazy" alt="Vincent Laux lächelt nachts in einer Halle in die Kamera, hinter ihm eine rote Glättmaschine auf frischem Beton">
+<div><h3>Und nebenher Beton</h3>
+<p>Seit 2016 arbeite ich im Betrieb meines Vaters und bearbeite Betonoberflächen, wenn es sein muss auch nachts. Ob die Fläche am Ende stimmt, liegt in meiner Verantwortung.</p>
+<p>Daher auch der Beton auf dieser Seite.</p></div>
+</div>
+<h3 class="kann">Was ich mitbringe</h3>
+<dl class="liste">
+<div><dt>Programmieren</dt><dd>Java, SQL, HTML, CSS, JavaScript und Git. Dazu Grundlagen in Python, Docker, Go und Haskell.</dd></div>
+<div><dt>KI</dt><dd>Im Projekt habe ich die Smart-Tags entworfen und an erfundenen Fällen gemessen, wie oft ihre Hinweise stimmen. Am Systemprompt des KI-Assistenten haben alle im Team mitgearbeitet, auch ich. Dazu Schulungen zu KI-Grundlagen, Vektordatenbanken und MCP.</dd></div>
+<div><dt>Vermitteln</dt><dd>Anforderungen klären, Prioritäten setzen und zwischen Fachbereich und Entwicklung übersetzen. Das habe ich als Product Owner gelernt.</dd></div>
+<div><dt>Projektarbeit</dt><dd>Scrum, Requirements Engineering, Risikomanagement und Jira.</dd></div>
+<div><dt>Wirtschaft</dt><dd>Zwei Jahre BWL mit Praxis im Konzern. Ich verstehe auch die Seite, für die Software gebaut wird.</dd></div>
+</dl>
+</div></section>
+</main>
+<footer class="band" id="kontakt"><div class="in">
+<h2>Schreiben Sie mir gern</h2>
+<p><a class="mail" href="mailto:lauxvincent@gmail.com">lauxvincent<wbr>@gmail.com</a></p>
+<p class="profile"><a href="https://www.linkedin.com/in/vincentlaux/">LinkedIn</a> <a href="https://github.com/bwukvincent">GitHub</a></p>
+<p class="note">Stand: Dezember 2026</p>
+</div></footer>
+<script src="seite.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
