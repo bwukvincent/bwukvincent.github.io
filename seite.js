@@ -30,10 +30,12 @@ new IntersectionObserver(([e]) => film.classList.toggle('sicht', e.isIntersectin
 const sobald = (el, tu, anteil) => new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); tu(); } }, { threshold: anteil }).observe(el);
 sobald(document.getElementById('zeit'), () => document.getElementById('zeit').classList.add('da'), .3);
 
-// Die Gluehbirne geht an, sobald sie ganz zu sehen ist. Ein Klick oder Tipp spielt es noch einmal ab.
-const birne = document.getElementById('birne');
-sobald(birne, () => birne.classList.add('an'), .9);
-birne.addEventListener('click', () => { birne.classList.remove('an'); birne.getBoundingClientRect(); birne.classList.add('an'); });
+// Die kleinen Zeichnungen spielen ab, sobald sie zu sehen sind. Ein Klick oder Tipp spielt sie noch einmal ab.
+for (const id of ['merk', 'anhaenger']) {
+  const bild = document.getElementById(id);
+  sobald(bild, () => bild.classList.add('an'), .9);
+  bild.addEventListener('click', () => { bild.classList.remove('an'); bild.getBoundingClientRect(); bild.classList.add('an'); });
+}
 
 // ---------- Schnur: ordnet verstreute Striche in eine Reihe ----------
 const TOENE = 22, SCHNUR = document.querySelector('#schnur canvas');
