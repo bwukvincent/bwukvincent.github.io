@@ -133,7 +133,21 @@ button.feld:not(:disabled):hover>i{border-color:#1b2023;background:#1b2023;color
 .mr{display:grid;grid-template-columns:104px minmax(0,1fr) 52px;gap:12px;align-items:center;min-height:32px;font-variant-numeric:tabular-nums}
 .mr div{height:16px;box-shadow:inset 0 -1px var(--line)}.mr div b{display:block;transition:width .9s cubic-bezier(.2,.7,.2,1);height:100%;background:var(--soft)}.mr.h div b{background:var(--blue)}.mr>b{text-align:right}
 /* Zeitstrahl: eine feste Linie mit Stationen */
-.weg-zeit{--luecke:clamp(20px,3vw,44px);position:relative;margin-top:clamp(40px,5vw,64px)}
+/* Gluehbirne: erst aus, dann flackert sie und geht an (Klasse an, siehe seite.js) */
+.idee{display:grid;grid-template-columns:minmax(0,1fr) calc((100% - 3*var(--luecke))/4);column-gap:var(--luecke);grid-template-rows:auto 1fr}
+.birne{grid-column:2;grid-row:1/3;align-self:center;width:100%;max-width:170px;margin-left:-14px;overflow:visible;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.glas{fill:#1550bd38}.strahlen,.draht{stroke:var(--blue)}.kolben{transform-origin:70px 112px}
+.strahlen path{stroke-dasharray:1 2}
+.js .birne:not(.an) .glas{fill:#1550bd00}.js .birne:not(.an) .draht{stroke:var(--ink)}.js .birne:not(.an) .strahlen{opacity:0}
+.an .glas{animation:flackern 1.1s .5s both}.an .draht{animation:gluehen 1.1s .5s both}
+.an .kolben{animation:hopp .6s 1.5s both}
+.an .strahlen path{animation:strahlen .45s calc(1.55s + var(--n)*50ms) both cubic-bezier(.2,.8,.3,1)}
+@keyframes flackern{0%,12%,22%,45%,55%{fill:#1550bd00}13%,21%,46%,54%{fill:#1550bd30}80%{fill:#1550bd00}100%{fill:#1550bd38}}
+@keyframes gluehen{0%,12%,22%,45%,55%,80%{stroke:var(--ink)}13%,21%,46%,54%,100%{stroke:var(--blue)}}
+@keyframes hopp{0%,100%{transform:none}35%{transform:scale(1.09) rotate(-4deg)}65%{transform:scale(.98) rotate(3deg)}}
+@keyframes strahlen{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+#projekt{--luecke:clamp(20px,3vw,44px)}
+.weg-zeit{position:relative;margin-top:clamp(40px,5vw,64px)}
 .weg-zeit ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px var(--luecke)}
 .weg-zeit::before{content:"";position:absolute;left:10px;right:calc((100% - 3*var(--luecke))/4 - 10px);top:calc(1.5em + 18px);height:4px;background:var(--blue);transform-origin:left top;transition:transform 1.6s cubic-bezier(.5,0,.2,1)}
 .weg-zeit li::before{content:"";position:absolute;left:0;top:calc(1.5em + 8px);box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--blue);transition:scale .3s}
@@ -168,4 +182,4 @@ button.feld:not(:disabled):hover>i{border-color:#1b2023;background:#1b2023;color
 @media(max-width:560px){nav{gap:0 18px}.liste div,.orte li{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.js .film{display:none}.fenster canvas,.wisch{display:none}}
-@media(max-width:720px){:root{--text:18px;--klein:15px}nav{font-size:var(--klein)}.mail{font-size:var(--text)}.mail .ic{width:1.1em;height:1.1em}}
+@media(max-width:720px){:root{--text:18px;--klein:15px}nav{font-size:var(--klein)}.idee{grid-template-columns:minmax(0,1fr) 72px;column-gap:10px}.idee .sub{grid-column:1/3}.birne{grid-row:1;margin:0;align-self:start}.mail{font-size:var(--text)}.mail .ic{width:1.1em;height:1.1em}}
