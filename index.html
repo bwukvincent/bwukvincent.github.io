@@ -16,7 +16,7 @@
 <meta property="og:locale" content="de_DE">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -36,11 +36,10 @@
 <nav aria-label="Seite"><a href="#problem">Problem</a><a href="#demo">Demo</a><a href="#projekt">Projekt</a><a href="#person">Zu mir</a><a href="#kontakt">Kontakt</a></nav>
 <h1>Vincent Laux</h1>
 <div class="schnur" id="schnur"><canvas aria-hidden="true"></canvas></div>
-<p class="note schnur-text">Aus Durcheinander wird Ordnung, darum geht es in meinem Projekt. <span class="maus">Ziehen Sie an der Schnur.</span><span class="finger">Tippen Sie die Schnur an.</span></p>
+<p class="note schnur-text"><span class="maus">Ziehen Sie an der Schnur.</span><span class="finger">Tippen Sie die Schnur an.</span></p>
 <div class="intro">
 <div>
 <p class="satz">Ich studiere Informatik an der TH Mannheim und suche einen Platz für mein Praxissemester, am liebsten in einem KI&#8209;Projekt.</p>
-<p class="zuletzt">Zuletzt war ich Product Owner in einem Projekt für eine Versicherung. Unser Team kam auf <a href="#projekt">Platz 1 von 4</a>.</p>
 <div class="btns"><a class="btn" href="#demo"><svg class="ic" aria-hidden="true"><use href="#i-start"/></svg>Demo ausprobieren</a><a class="btn o" href="#kontakt"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Kontakt</a></div>
 </div>
 <dl class="liste">
@@ -52,13 +51,20 @@
 </div></header>
 <main>
 
-<section class="film" id="problem" aria-label="Vom Suchen zum Lösen"><div class="buehne" data-step="0"><div class="in">
+<section class="band start" id="idee"><div class="in">
+<h2>Mein Projekt: Smart&#8209;Tags</h2>
+<p class="sub">Eine Versicherung löst ein altes Desktop-Programm ab. Als Product Owner in einem fünfköpfigen Hochschulteam hatte ich die Idee für <b class="st">Smart-Tags</b>: Hinweise, die zeigen, was bei einem Fehler schon einmal geholfen hat. Wir kamen auf <b>Platz 1 von 4 Teams</b>.</p>
+<p class="sub">Erst sehen Sie <a href="#problem">das Problem</a>, dann probieren Sie <a href="#demo">die Lösung</a> aus, danach lesen Sie, <a href="#projekt">wie sie entstanden ist</a>.</p>
+</div></section>
+
+<section class="film" id="problem" aria-labelledby="problem-titel"><div class="buehne" data-step="0"><div class="in">
+<div><h2 id="problem-titel">1. Das Problem</h2>
 <div class="texte">
-<div class="t" data-n="0"><h2>Suchen statt Bearbeiten</h2><p>So sieht Sachbearbeitung oft aus: Jeder Fehler ist eine eigene Zeile. Man scrollt und scrollt.</p></div>
-<div class="t" data-n="1"><h2>Fenster über Fenster</h2><p>Für eine Korrektur gehen fünf Ansichten auf. Was in der vorigen stand, muss man sich merken.</p></div>
-<div class="t" data-n="2"><h2>Gleiches gehört zusammen</h2><p>64 Zeilen, aber nur vier Ursachen. Gebündelt sieht man, wo die Arbeit liegt.</p></div>
-<div class="t" data-n="3"><h2>Und jemand kennt den Weg</h2><p>Die Erfahrenen haben den Fehler längst gelöst. Das Smart-Tag zeigt ihren Weg allen anderen.</p></div>
-</div>
+<div class="t" data-n="0"><h3>Suchen statt Bearbeiten</h3><p>So sieht Sachbearbeitung oft aus: Jeder Fehler ist eine eigene Zeile. Man scrollt und scrollt.</p></div>
+<div class="t" data-n="1"><h3>Fenster über Fenster</h3><p>Für eine Korrektur gehen fünf Ansichten auf. Was in der vorigen stand, muss man sich merken.</p></div>
+<div class="t" data-n="2"><h3>Gleiches gehört zusammen</h3><p>64 Zeilen, aber nur vier Ursachen. Gebündelt sieht man, wo die Arbeit liegt.</p></div>
+<div class="t" data-n="3"><h3>Und jemand kennt den Weg</h3><p>Die Erfahrenen haben den Fehler längst gelöst. Das Smart-Tag zeigt ihren Weg allen anderen.</p></div>
+</div></div>
 <div class="bild" aria-hidden="true">
 <div class="alt"><div class="alt-kopf"><span>Auftragsverwaltung 4.2</span><i></i><i></i><i></i></div><div class="alt-menue">Datei&ensp; Bearbeiten&ensp; Ansicht&ensp; Fenster&ensp; ?</div><div class="alt-innen"><ul><li class="an">Fehlerliste</li><li>Auftrag</li><li>Positionen</li><li>Kunde</li><li>Konditionen</li><li>Versand</li></ul><div class="alt-liste"><div class="alt-zeile kopfz"><span>Auftrag</span><span>Pos</span><span>Meldung</span><span>Status</span></div><div class="alt-lauf"><div id="alt-zeilen"></div></div></div></div><div class="alt-fuss">Fehlerliste: 64 Einträge</div></div>
 <div class="pops"></div>
@@ -75,8 +81,8 @@
 
 <section class="band" id="demo"><div class="in">
 <div class="idee">
-<h2>Bringen Sie der Demo etwas bei</h2>
-<p class="sub">Fünf Aufträge eines erfundenen Fahrradgroßhändlers hängen fest. Lösen Sie die ersten. Beim Rest hilft dann ein Smart-Tag: ein Hinweis, was bei diesem Fehler schon geholfen hat. Dauert etwa eine Minute.</p>
+<h2>2. Die Lösung zum Ausprobieren</h2>
+<p class="sub">Das ist die Idee aus dem Projekt, nachgebaut mit erfundenen Daten eines Fahrradgroßhändlers. Fünf Aufträge hängen fest. Lösen Sie die ersten. Beim Rest hilft dann ein Smart-Tag: ein Hinweis, was bei diesem Fehler schon geholfen hat. Dauert etwa eine Minute.</p>
 <div class="merk" id="merk" aria-hidden="true"><svg viewBox="0 0 150 130"><g class="m-pop" style="--s:0.2s;--o:27px 24px"><rect x="10" y="4" width="34" height="38" rx="4"/></g><path class="m-zug m-blau" pathLength="1" style="--s:0.5s;--d:0.25s" d="M19 23l6 6 11-12"/><g class="m-pop" style="--s:0.65s;--o:75px 24px"><rect x="58" y="4" width="34" height="38" rx="4"/></g><path class="m-zug m-blau" pathLength="1" style="--s:0.95s;--d:0.25s" d="M67 23l6 6 11-12"/><g class="m-pop" style="--s:1.1s;--o:123px 24px"><rect x="106" y="4" width="34" height="38" rx="4"/></g><path class="m-zug m-blau" pathLength="1" style="--s:1.4s;--d:0.25s" d="M115 23l6 6 11-12"/>
 <path class="m-zug" pathLength="1" style="--s:1.6s;--d:0.35s" d="M27 50C27 66 75 56 75 72"/><path class="m-zug" pathLength="1" style="--s:1.6s;--d:0.35s" d="M75 50V72"/><path class="m-zug" pathLength="1" style="--s:1.6s;--d:0.35s" d="M123 50C123 66 75 56 75 72"/>
 <g class="m-pop" style="--s:1.95s;--o:75px 76px"><path class="m-tag" d="M65 76H85L96 88V124a4 4 0 0 1-4 4H58a4 4 0 0 1-4-4V88Z"/><circle class="m-loch" cx="75" cy="85" r="3.5"/></g><path class="m-zug m-weiss" pathLength="1" style="--s:2.3s;--d:0.3s" d="M65 107l7 7 13-15"/></svg></div>
@@ -102,8 +108,8 @@
 
 <section class="band" id="projekt"><div class="in">
 <div class="idee">
-<h2>Zwei Wochen vor Schluss fehlte uns die Idee</h2>
-<p class="sub">Softwareprojekt der TH Mannheim, Oktober bis Dezember 2026: Vier Teams lösen für eine Versicherung dasselbe alte Desktop-Programm ab. Wir sind zu fünft, haben zehn Wochen und 32 Anforderungen. Ich bin Product Owner.</p>
+<h2>3. Wie das Projekt lief</h2>
+<p class="sub">Softwareprojekt der TH Mannheim, Oktober bis Dezember 2026: Vier Teams bekommen dieselbe Aufgabe. Wir haben zehn Wochen und 32 Anforderungen. Zwei Wochen vor Schluss fehlt uns noch eine eigene Idee.</p>
 <div class="anhaenger" id="anhaenger" aria-hidden="true"><svg viewBox="0 -10 140 140"><g class="pendel">
 <g class="karte vorn"><path d="M50 30H90L104 48V118a5 5 0 0 1-5 5H41a5 5 0 0 1-5-5V48Z" fill="#e6e8e7"/><circle cx="70" cy="44" r="5" fill="#d6d8d7"/><path stroke-width="8" d="M58 74C58 60 82 60 82 74C82 84 70 83 70 93"/><circle class="punkt" cx="70" cy="107" r="5"/></g>
 <g class="karte hinten"><path class="blau" d="M50 30H90L104 48V118a5 5 0 0 1-5 5H41a5 5 0 0 1-5-5V48Z"/><circle cx="70" cy="44" r="5" fill="#d6d8d7" stroke="none"/><path stroke="#fff" stroke-width="9" d="M70 63V91"/><circle cx="70" cy="107" r="5.5" fill="#fff" stroke="none"/></g>
@@ -154,7 +160,7 @@
 <p class="profile"><a href="https://www.linkedin.com/in/vincentlaux/"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a> <a href="https://github.com/bwukvincent"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></p>
 <p class="note">Stand: Dezember 2026</p>
 </div></footer>
-<script src="seite.js?v=20"></script>
-<script src="demo.js?v=20"></script>
+<script src="seite.js?v=21"></script>
+<script src="demo.js?v=21"></script>
 </body>
 </html>
