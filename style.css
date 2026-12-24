@@ -133,14 +133,14 @@ button.feld:not(:disabled):hover>i{border-color:#1b2023;background:#1b2023;color
 .mr{display:grid;grid-template-columns:104px minmax(0,1fr) 52px;gap:12px;align-items:center;min-height:32px;font-variant-numeric:tabular-nums}
 .mr div{height:16px;box-shadow:inset 0 -1px var(--line)}.mr div b{display:block;transition:width .9s cubic-bezier(.2,.7,.2,1);height:100%;background:var(--soft)}.mr.h div b{background:var(--blue)}.mr>b{text-align:right}
 /* Zeitstrahl: eine feste Linie mit Stationen */
-.weg-zeit{position:relative;margin-top:clamp(40px,5vw,64px)}
-.weg-zeit ol{list-style:none;padding:34px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(20px,3vw,44px)}
-.weg-zeit::before{content:"";position:absolute;left:0;right:0;top:8px;height:4px;background:var(--blue);transform-origin:left top;transition:transform 1.6s cubic-bezier(.5,0,.2,1)}
-.weg-zeit li::before{content:"";position:absolute;left:0;top:-34px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--blue);transition:scale .3s}
+.weg-zeit{--luecke:clamp(20px,3vw,44px);position:relative;margin-top:clamp(40px,5vw,64px)}
+.weg-zeit ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px var(--luecke)}
+.weg-zeit::before{content:"";position:absolute;left:10px;right:calc((100% - 3*var(--luecke))/4 - 10px);top:calc(1.5em + 18px);height:4px;background:var(--blue);transform-origin:left top;transition:transform 1.6s cubic-bezier(.5,0,.2,1)}
+.weg-zeit li::before{content:"";position:absolute;left:0;top:calc(1.5em + 8px);box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--blue);transition:scale .3s}
 .weg-zeit li:last-child::before{background:var(--blue)}
 .weg-zeit li:nth-child(2)::before{transition-delay:.55s}.weg-zeit li:nth-child(3)::before{transition-delay:.85s}.weg-zeit li:nth-child(4)::before{transition-delay:1.15s}
 .js .weg-zeit:not(.da)::before{transform:scaleX(0)}.js .weg-zeit:not(.da) li::before{scale:0}
-.weg-zeit li{position:relative}.weg-zeit time{color:var(--blue);font-weight:700}.weg-zeit h3{margin:4px 0 8px}
+.weg-zeit li{position:relative}.weg-zeit time{display:block;height:1.5em;margin-bottom:46px;white-space:nowrap;color:var(--blue);font-weight:700}.weg-zeit h3{margin:4px 0 8px}
 .wer{margin-top:clamp(48px,6vw,84px)}.wer dd,#person .liste dd{max-width:72ch}
 /* Zu mir */
 .orte{list-style:none;padding:0;margin-top:clamp(28px,4vw,48px)}
@@ -162,7 +162,7 @@ button.feld:not(:disabled):hover>i{border-color:#1b2023;background:#1b2023;color
 .links{border-right:0;border-bottom:1px solid var(--rand);padding:10px 8px}.links h4,.reihe small{display:none}.reihe{grid-template-columns:repeat(5,minmax(0,1fr))}.reihe li{grid-template-columns:minmax(0,1fr);justify-items:center;padding:8px 2px}.tag{grid-column:1;font-size:0;padding:0;width:26px;height:6px;justify-self:center}
 .merkt{border-left:0;border-top:1px solid var(--rand)}
 .feld{grid-template-columns:minmax(0,1fr) 128px;gap:3px 10px;padding:8px 6px}.feld>span{grid-column:1/-1}.feld>em{grid-column:1/-1}
-.weg-zeit ol{padding:0;grid-template-columns:minmax(0,1fr);gap:32px}.weg-zeit li{padding-left:36px}.weg-zeit li::before{top:3px}.weg-zeit::before{left:8px;right:auto;top:8px;bottom:60px;width:4px;height:auto}.js .weg-zeit:not(.da)::before{transform:scaleY(0)}
+.weg-zeit ol{padding:0;grid-template-columns:minmax(0,1fr);gap:32px}.weg-zeit li{padding-left:36px}.weg-zeit time{margin-bottom:0}.weg-zeit li::before{top:2px}.weg-zeit::before{left:10px;right:auto;top:14px;bottom:60px;width:4px;height:auto}.js .weg-zeit:not(.da)::before{transform:scaleY(0)}
 .neben{grid-template-columns:minmax(0,1fr)}.neben img{width:min(100%,300px)}.wisch{display:none}
 .t p{margin-top:10px}.quelle{grid-column:1}.bild{height:min(390px,48vh)}.alt-innen{grid-template-columns:minmax(0,1fr)}.alt ul{display:none}.buendel>div{grid-template-columns:58px minmax(0,1fr);padding-top:8px}.buendel em{line-height:1.2}.pop,.alt{font-size:12px}[data-step="2"] .striche i,[data-step="3"] .striche i{height:11px}}
 @media(max-width:560px){nav{gap:0 18px}.liste div,.orte li{grid-template-columns:minmax(0,1fr);gap:0}}
