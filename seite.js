@@ -114,21 +114,58 @@ const schnur = {
 // ---------- Das alte System liegt über der Demo und lässt sich wegwischen ----------
 {
   const box = document.getElementById('fenster'), c = box.querySelector('canvas'), g = c.getContext('2d'), schild = document.getElementById('wisch');
-  const NX = 24, NY = 14; let zellen = new Set(), w = 0, h = 0, letzter = null, weg = ruhig, selbst = false, uhr;
+  const NX = 24, NY = 14; let zellen = new Set(), w = 0, h = 0, letzter = null, weg = ruhig, uhr;
+  const finger = matchMedia('(hover:none)').matches, hand = document.getElementById('hand');
   function male() {
     const d = Math.min(2, devicePixelRatio || 1); w = box.clientWidth; h = box.clientHeight; c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); g.globalCompositeOperation = 'source-over'; zellen.clear();
-    const t = (s, x, y, f = '#1b1f22', b = '') => { g.fillStyle = f; g.font = b + '14px Tahoma,Verdana,sans-serif'; g.fillText(s, x, y); }, eng = w < 600, L = eng ? 0 : 170;
-    g.fillStyle = '#c9cdcf'; g.fillRect(0, 0, w, h);
-    const v = g.createLinearGradient(0, 0, w, 0); v.addColorStop(0, '#4b6670'); v.addColorStop(1, '#8ea3ab'); g.fillStyle = v; g.fillRect(0, 0, w, 30); t('Auftragsverwaltung 4.2', 10, 20, '#fff', 'bold ');
-    for (let k = 0; k < 3; k++) { g.fillStyle = '#c9cdcf'; g.fillRect(w - 24 - k * 21, 7, 16, 15); }
-    t('Datei   Bearbeiten   Ansicht   Fenster   ?', 10, 48);
-    if (L) { g.fillStyle = '#4b6670'; g.fillRect(0, 62, L, 26); ['Fehlerliste', 'Auftrag', 'Positionen', 'Kunde', 'Konditionen', 'Versand'].forEach((s, k) => t(s, 12, 80 + k * 28, k ? '#1b1f22' : '#fff')); }
-    g.fillStyle = '#fbfbfa'; g.fillRect(L, 60, w - L, h - 88); g.fillStyle = '#dadfe1'; g.fillRect(L, 60, w - L, 26);
-    const s = eng ? [10, 90, 120, w - 50] : [12, 120, 180, w - L - 90].map(x => x + L);
-    ['Auftrag', 'Pos', 'Meldung', 'Status'].forEach((n, k) => t(n, s[k], 78, '#1b1f22', 'bold '));
-    for (let y = 106, k = 0; y < h - 34; y += 26, k++) { [`A-${20417 + k * 7}`, 1 + k * 5 % 9, MELDUNG[misch(k % 64)], 'offen'].forEach((n, j) => t(n, s[j], y)); g.fillStyle = '#dfe2e3'; g.fillRect(L, y + 8, w - L, 1); }
-    g.fillStyle = '#c9cdcf'; g.fillRect(0, h - 28, w, 28); t('Fehlerliste: 64 Einträge', 10, h - 10);
-    g.setTransform(d, 0, 0, d, 0, 0);
+    // Angelehnt an Bürosoftware um 2000: Befehlsfeld, bunte Knöpfe, Gittertabelle mit Ampeln. Alles selbst gezeichnet.
+    const eng = w < 600, L = eng ? 0 : 172, R = w - 5, GRAU = '#ccd5db', DUNKEL = '#4b6670', INK = '#1b1f22', BLATT = '#f6f7f4', LINIE = '#aebbc4';
+    const f = (x, y, b, h, farbe) => { g.fillStyle = farbe; g.fillRect(x, y, b, h); };
+    const t = (s, x, y, farbe = INK, art = '14px') => { g.fillStyle = farbe; g.font = art + ' Tahoma,Verdana,sans-serif'; g.fillText(s, x, y); return g.measureText(s).width; };
+    const kreis = (x, y, r, farbe, rand) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = farbe; g.fill(); if (rand) { g.strokeStyle = rand; g.lineWidth = 1; g.stroke(); } };
+    const strich = (farbe, dick, ...p) => { g.strokeStyle = farbe; g.lineWidth = dick; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
+    // Kasten mit harter Kante: hebt sich heraus oder ist eingelassen
+    const kasten = (x, y, b, h, hoch = true, farbe = GRAU) => { f(x, y, b, h, hoch ? '#f7f9fa' : '#75828a'); f(x + 1, y + 1, b - 1, h - 1, hoch ? '#75828a' : '#f7f9fa'); f(x + 1, y + 1, b - 2, h - 2, farbe); };
+    const quer = (y, h, oben, unten) => { const v = g.createLinearGradient(0, y, 0, y + h); v.addColorStop(0, oben); v.addColorStop(1, unten); f(4, y, w - 8, h, v); };
+    f(0, 0, w, h, '#5d6367'); f(0, 0, w - 2, h - 2, '#f2f4f5'); f(2, 2, w - 4, h - 4, GRAU);
+    const v = g.createLinearGradient(0, 0, w, 0); v.addColorStop(0, DUNKEL); v.addColorStop(1, '#8ea3ab'); f(4, 4, w - 8, 27, v); t('Auftragsverwaltung 4.2', 12, 22, '#fff', 'bold 14px');
+    for (let k = 0; k < 3; k++) kasten(w - 26 - k * 21, 9, 18, 17);
+    t('Datei   Bearbeiten   Ansicht   Fenster   ?', 12, 49);
+    // Befehlsfeld und Knopfleiste
+    quer(57, 34, '#dfe6ea', '#b9c5cd'); f(4, 90, w - 8, 1, '#8b99a2');
+    kreis(21, 74, 9, '#3f9a4a', '#256b2e'); strich('#fff', 2.2, [16.5, 74], [20, 78], [26, 70]);
+    const cb = eng ? 74 : 150; kasten(37, 63, cb, 22, false, '#fff'); t('AV42', 43, 79); kasten(37 + cb - 18, 64, 17, 20); g.fillStyle = INK; g.beginPath(); g.moveTo(37 + cb - 14, 72); g.lineTo(37 + cb - 5, 72); g.lineTo(37 + cb - 9.5, 77); g.fill();
+    let x = 37 + cb + 12; const luecke = () => { f(x, 63, 1, 22, '#8b99a2'); f(x + 1, 63, 1, 22, '#fff'); x += 11; };
+    luecke(); f(x, 66, 17, 16, '#3d62a8'); f(x + 4, 66, 9, 6, '#e8edf5'); f(x + 3, 75, 11, 7, '#c9d3e6'); x += 28; if (!eng) luecke();
+    for (const [farbe, rand, art] of [['#4aa455', '#256b2e', 0], ['#f0b62f', '#a07409', 1], ['#d4483b', '#8c241b', 2]]) {
+      kreis(x + 9, 74, 9.5, farbe, rand);
+      if (art === 0) strich('#fff', 2.2, [x + 14, 74], [x + 5, 74], [x + 9, 70], [x + 5, 74], [x + 9, 78]); else if (art === 1) strich('#fff', 2.2, [x + 9, 79], [x + 9, 70], [x + 5, 74], [x + 9, 70], [x + 13, 74]); else { strich('#fff', 2.2, [x + 5.5, 70.5], [x + 12.5, 77.5]); strich('#fff', 2.2, [x + 12.5, 70.5], [x + 5.5, 77.5]); }
+      x += eng ? 24 : 27;
+    }
+    if (w > 340) { luecke(); f(x + 3, 65, 12, 6, '#fff'); f(x, 70, 18, 9, '#7a868d'); f(x + 3, 76, 12, 6, '#fff'); x += 28; kreis(x + 7, 72, 6, '#e8f1f7', '#46555e'); strich('#46555e', 2.6, [x + 11.5, 76.5], [x + 17, 82]); x += 30; }
+    if (!eng) { luecke(); for (let k = 0; k < 4; k++) { f(x, 66, 13, 16, '#fff'); g.strokeStyle = '#75828a'; g.lineWidth = 1; g.strokeRect(x + .5, 66.5, 13, 16); g.fillStyle = '#3d62a8'; g.beginPath(); if (k < 2) { g.moveTo(x + 7, 70); g.lineTo(x + 11, 75); g.lineTo(x + 3, 75); } else { g.moveTo(x + 7, 78); g.lineTo(x + 11, 73); g.lineTo(x + 3, 73); } g.fill(); if (k % 3 === 0) f(x + 3, k ? 79 : 68, 8, 1.5, '#3d62a8'); x += 23; } }
+    // Titelzeile und Funktionen
+    quer(91, 32, '#e9eef1', '#d3dce1'); t('Fehlerliste anzeigen', 12, 113, '#23343c', 'bold 18px');
+    x = 8; for (const s of eng ? ['Anzeigen', 'Ändern', 'Protokoll'] : ['Anzeigen', 'Ändern', 'Protokoll', 'Sortieren', 'Filtern', 'Summe']) { g.font = '14px Tahoma,Verdana,sans-serif'; const b = g.measureText(s).width + 20; kasten(x, 126, b, 24); t(s, x + 10, 143); x += b + 5; }
+    const o = 155, u = h - 32;
+    if (L) { kasten(4, o, L - 4, u - o, false, BLATT); ['Fehlerliste', 'Auftrag', 'Positionen', 'Kunde', 'Konditionen', 'Versand'].forEach((s, k) => { const y = o + 7 + k * 26; if (!k) f(28, y - 2, L - 32, 22, '#ffd27a'); f(11, y + 3, 14, 11, '#e8b84a'); f(11, y + 1, 7, 3, '#c99a2e'); t(s, 33, y + 14); }); }
+    const l = L ? L + 3 : 4; kasten(l, o, R - l + 1, u - o, false, BLATT);
+    const s = (eng ? [20, 88, 124, R - l - 76] : [24, 118, 168, R - l - 100]).map(x => x + l + 2), ende = R - 18;
+    const passt = (n, breit) => { while (g.measureText(n).width > breit) n = n.slice(0, -1); return n; };
+    g.save(); g.beginPath(); g.rect(l + 2, o + 2, ende - l - 2, u - o - 3); g.clip();
+    for (let y = o + 27, k = 0; y < u; y += 25, k++) {
+      const an = k === 2, a = l + 2; f(a, y, ende - a, 24, an ? '#ffd27a' : k % 2 ? '#e9eff2' : BLATT); f(s[0], y, s[1] - s[0], 24, an ? '#ffc04f' : '#c3d7e6'); kasten(a, y, s[0] - a, 25);
+      [`A-${20417 + k * 7}`, 1 + k * 5 % 9, MELDUNG[misch(k % 64)]].forEach((n, i) => { g.font = '14px Tahoma,Verdana,sans-serif'; t(passt(String(n), s[i + 1] - s[i] - 8), s[i] + 6, y + 17); });
+      f(a, y + 24, ende - a, 1, LINIE);
+      const m = s[3] + (eng ? 11 : 14); f(m - 7, y + 5, 42, 14, '#5b666c'); kreis(m, y + 12, 4.6, '#e23b2e'); kreis(m + 14, y + 12, 4.6, '#8a8f78'); kreis(m + 28, y + 12, 4.6, '#7b8f7e');
+    }
+    kasten(l + 2, o + 2, s[0] - l - 2, 25); s.forEach((x, i) => { f(x - 1, o + 2, 1, u - o, LINIE); kasten(x, o + 2, (s[i + 1] ?? ende) - x, 25, true, '#b7c6d1'); t(['Auftrag', 'Pos', 'Meldung', 'Status'][i], x + 6, o + 19, INK, 'bold 14px'); });
+    g.restore();
+    // Bildlaufleiste und Statuszeile
+    f(ende, o + 1, 17, u - o - 2, '#dde0e1'); kasten(ende, o + 1, 17, 17); kasten(ende, u - 18, 17, 17); kasten(ende, o + 24, 17, 54);
+    g.fillStyle = INK; for (const [y, r] of [[o + 7, 1], [u - 8, -1]]) { g.beginPath(); g.moveTo(ende + 8.5, y); g.lineTo(ende + 13, y + 5 * r); g.lineTo(ende + 4, y + 5 * r); g.fill(); }
+    const rest = eng ? 0 : 156; kasten(4, h - 28, w - 9 - rest, 23, false); kreis(17, h - 16.5, 6.5, '#3f9a4a'); strich('#fff', 1.8, [13.5, h - 16.5], [16, h - 14], [20.5, h - 19]); t('64 Fehler gefunden', 30, h - 12);
+    if (!eng) { kasten(w - 158, h - 28, 96, 23, false); t('AV1 (1) 100', w - 151, h - 12); kasten(w - 59, h - 28, 54, 23, false); t('INS', w - 51, h - 12); }
   }
   const fertig = () => { if (weg) return; weg = true; clearTimeout(uhr); box.classList.remove('bedeckt'); schild.hidden = true; };
   const warte = () => { clearTimeout(uhr); uhr = setTimeout(fertig, 7000); }; // Wer nur liest, bekommt die Demo von selbst frei
@@ -139,21 +176,37 @@ const schnur = {
       const X = von.x + (x - von.x) * k / n, Y = von.y + (y - von.y) * k / n; g.beginPath(); g.arc(X, Y, r, 0, 7); g.fill();
       for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) if (Math.hypot((i + .5) * w / NX - X, (j + .5) * h / NY - Y) < r) zellen.add(i * NY + j);
     }
-    letzter = { x, y }; if (zellen.size > NX * NY * .55) fertig();
+    letzter = { x, y }; if (zellen.size > NX * NY * (finger ? .22 : .55)) fertig();
   }
   if (!weg) {
     box.classList.add('bedeckt'); schild.hidden = false; male();
     new ResizeObserver(() => { if (!weg && (box.clientWidth !== w || box.clientHeight !== h)) male(); }).observe(box);
-    c.addEventListener('pointermove', e => { if (selbst || e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(); warte(); wisch(e.clientX - r.left, e.clientY - r.top); });
-    c.addEventListener('pointerleave', () => { if (!selbst) letzter = null; });
+    let zeigt = 0, beruehrt = false, startX = 0;
+    // Maus: darüberfahren genügt. Finger: quer wischen, hoch und runter scrollt weiter
+    c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { startX = e.clientX; letzter = null; } });
+    c.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' && !beruehrt) { if (Math.abs(e.clientX - startX) < 12) return; beruehrt = true; letzter = null; }
+      const r = c.getBoundingClientRect(); warte(); wisch(e.clientX - r.left, e.clientY - r.top);
+    });
+    for (const n of ['pointerleave', 'pointerup', 'pointercancel']) c.addEventListener(n, () => { letzter = null; });
     c.addEventListener('click', e => { if (e.pointerType !== 'mouse') fertig(); });
     schild.querySelector('button').addEventListener('click', fertig); document.getElementById('spiel').addEventListener('focusin', fertig);
-    // Den ersten Wisch macht die Seite vor. Auf dem Handy wischt sie alles frei
-    sobald(box, () => {
-      const alles = matchMedia('(hover:none)').matches, bahnen = alles ? Math.ceil(h / 95) : 1, dauer = alles ? 230 * bahnen : 900; let t0; selbst = true; letzter = null;
-      const tick = t => { t0 ??= t; const u = Math.min(.9999, (t - t0) / dauer) * bahnen, k = u | 0, f = (1 - Math.cos((u - k) * Math.PI)) / 2; wisch(w * (k % 2 ? 1 - f : f) * (alles ? 1 : .55), alles ? 50 + k * 95 : h * .2 + f * 30); if (t - t0 < dauer && !weg) requestAnimationFrame(tick); else { selbst = false; letzter = null; if (!weg) warte(); } };
-      setTimeout(() => requestAnimationFrame(tick), 700);
-    }, innerWidth < 821 ? .25 : .55);
+    // Auf dem Handy macht ein Finger das Wischen vor. Wer dreimal nur zuschaut, bekommt die Demo von selbst frei
+    if (finger) sobald(box, () => {
+      const vor = n => {
+        if (weg || beruehrt) return; if (n === 3) return fertig();
+        const y = Math.min(h * .3, 190) + n * 95; let t0; letzter = null;
+        const tick = t => {
+          if (weg || beruehrt) { hand.style.opacity = 0; return; }
+          t0 ??= t; const z = t - t0, u = Math.max(0, Math.min(1, (z - 350) / 900)), x = w * (.2 + .6 * (1 - Math.cos(u * Math.PI)) / 2);
+          hand.style.opacity = Math.min(1, z / 250, Math.max(0, (1650 - z) / 250)); hand.style.transform = `translate(${x}px,${y}px) scale(${z < 350 ? 1.15 - .15 * z / 350 : 1})`;
+          if (u > 0 && u < 1) wisch(x, y);
+          if (z < 1650) zeigt = requestAnimationFrame(tick); else { hand.style.opacity = 0; letzter = null; setTimeout(vor, 2200, n + 1); }
+        };
+        zeigt = requestAnimationFrame(tick);
+      };
+      setTimeout(vor, 500, 0);
+    }, .25);
   }
 }
 }
