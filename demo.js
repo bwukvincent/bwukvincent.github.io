@@ -18,17 +18,17 @@ const name = f => FELDER.find(([k]) => k === f)[1];
 const spiel = document.getElementById('spiel'), anleitung = document.getElementById('anleitung');
 const FORM = {
   stift: '<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>', haken: '<path d="m4 12.5 5.5 5.5L20 6.5"/>', achtung: '<path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.4v.1"/>',
-  kreuz: '<path d="m6 6 12 12M18 6 6 18"/>', weiter: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  strich: '<path d="M6 12h12"/>', kreuz: '<path d="m6 6 12 12M18 6 6 18"/>', weiter: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   // Ein Symbol je Angabe, gleich in den Zeilen des Auftrags und im erkannten Lösungsweg
   kunde: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>', artikel: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>', menge: '<path d="M9.5 4 7 20M17 4l-2.5 16M4.5 9h16M3.5 15h16"/>',
   liste: '<path d="M5 2.5h14v19H5zM15.2 8.6a4 4 0 1 0 0 6.8M8 11h5M8 13.2h5"/>', rabatt: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/>', adresse: '<path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/>',
   farbe: '<path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.2-1.1 1.8-2.3-.5-1.5.4-2.7 2-2.7H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 12v.1M10 7.7v.1M15 7.7v.1"/>',
 };
 const symbol = n => `<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">${FORM[n]}</svg>`;
-let i, gelernt, frei, abgelehnt, geloest, falsch, wackel, gegen, sagt, ende, farbe = 0;
+let i, gelernt, frei, abgelehnt, geloest, falsch, gegen, sagt, ende, farbe = 0;
 const schild = (text, f, art = '') => `<span class="schild ${art}" style="--tag:${FARBEN[f][1]}"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span>${text}</span></span>`;
 
-function neu() { i = 0; gelernt = 0; frei = abgelehnt = geloest = gegen = ende = false; falsch = new Set(); wackel = null; sagt = START[0]; }
+function neu() { i = 0; gelernt = 0; frei = abgelehnt = geloest = gegen = ende = false; falsch = new Set(); sagt = START[0]; }
 const START = [
   'Der Kunde hat einen Rahmenvertrag, trotzdem stimmt der Preis nicht. Welches Feld ist schuld? Korrigieren Sie es.',
   'Dieselbe Meldung bei einem anderen Kunden mit Rahmenvertrag. Den Weg kennen Sie jetzt.',
@@ -48,9 +48,10 @@ function zeichne(fokus) {
     return `<li class="${ok ? 'ok' : ''} ${n === i && p !== 1 && !ende ? 'an' : ''}">${symbol(ok ? 'haken' : 'achtung')}<b>${a.nr}</b><small>${ok ? 'gelöst' : 'Preis weicht ab'}</small>${frei && !ok ? schild('Smart-Tag', farbe, 'tag') : ''}</li>`;
   }).join('');
   const feld = ([k, n]) => {
-    const ja = geloest && k === f.schuld, t = tipp && k === 'liste', gut = falsch.has(k), zu = geloest || gut;
-    const art = ja ? 'ja gut' : gut ? 'gut' : t ? 'tipp' : '';
-    return `<button class="feld ${art} ${k === wackel ? 'nein' : ''}" data-feld="${k}" ${zu ? 'disabled' : ''}><span>${symbol(k)}${n}</span><b>${ja ? RICHTIG[k] : f[k]}</b><i>${ja ? symbol('haken') + 'Korrigiert' : gut ? symbol('haken') + 'Passt' : geloest ? '' : symbol('stift') + 'Korrigieren'}</i>${t ? `<em><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Smart-Tag: Das hat hier schon dreimal geholfen</em>` : ''}</button>`;
+    // Geprüft und ohne Fehler bleibt grau, nur die echte Korrektur wird grün
+    const ja = geloest && k === f.schuld, t = tipp && k === 'liste', ok = !ja && falsch.has(k), zu = geloest || ok;
+    const art = ja ? 'ja' : ok ? 'ohne' : t ? 'tipp' : '';
+    return `<button class="feld ${art}" data-feld="${k}" ${zu ? 'disabled' : ''}><span>${symbol(k)}${n}</span><b>${ja ? `<s>${f[k]}</s> ${RICHTIG[k]}` : f[k]}</b><i>${ja ? symbol('haken') + 'Korrigiert' : ok ? symbol('strich') + 'Kein Fehler' : geloest ? '' : symbol('stift') + 'Korrigieren'}</i>${t ? `<em><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Smart-Tag: Das hat hier schon dreimal geholfen</em>` : ''}</button>`;
   };
   let mitte;
   if (ende) mitte = `<h3 tabindex="-1" id="kopf">Alle Aufträge gelöst</h3><p class="melde gut">${symbol('haken')}5 von 5 Aufträgen sind in Ordnung</p><p>Das Smart-Tag bleibt aktiv. Nach drei Widersprüchen würde es neu geprüft.</p><div class="knopf"><button class="go" data-tu="neu">Noch einmal</button></div>`;
@@ -95,7 +96,6 @@ function feiere() {
 spiel.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const f = FAELLE[i], { feld, tu } = b.dataset;
-  wackel = null;
   if (b.dataset.farbe) { farbe = +b.dataset.farbe; return zeichne(`[data-farbe="${farbe}"]`); }
   if (feld) {
     if (feld === f.schuld) {
@@ -105,8 +105,8 @@ spiel.addEventListener('click', e => {
       sagt = i === 0 ? 'Genau. Hier galt die Standardliste statt des Rahmenvertrags.' : i < 3 ? 'Gelöst.' : i === 3 ? 'Ein Klick, ohne zu suchen und ohne jemanden zu fragen.' : 'Gelöst. Hier lag es am abgelaufenen Rabattcode. Das hätte das Smart-Tag allein nicht gefunden.';
       return zeichne('[data-tu=weiter]');
     }
-    falsch.add(feld); wackel = feld;
-    sagt = i === 4 && feld === 'liste' ? 'Die Preisliste stimmt hier schon. Das Smart-Tag passt also nicht.' : `${name(feld)} stimmt. Suchen Sie weiter.`;
+    falsch.add(feld);
+    sagt = i === 4 && feld === 'liste' ? 'Die Preisliste stimmt hier schon. Das Smart-Tag passt also nicht.' : `${name(feld)} stimmt schon. Der Fehler liegt woanders.`;
     return zeichne(`[data-feld=${feld}]`);
   }
   if (tu === 'weiter') { if (i === 4) ende = true; else if (i !== 2) i++; geloest = false; falsch = new Set(); sagt = START[i]; }
