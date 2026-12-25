@@ -16,7 +16,7 @@ film.querySelector('.pops').innerHTML = [['Auftrag', 'Nummer', 'Datum', 'Herkunf
 const platz = [0, 0, 0, 0];
 film.querySelector('.striche').innerHTML = ziele.map((_, i) => {
   const k = misch(i), j = platz[k]++;
-  return `<i class="${k ? '' : 'a'}" style="--x:${i % 4 * 26}%;--y:${3 + (i >> 2) * 6}%;--zx:${j * 4.2}%;--zy:${k * 25 + 16.5}%;--k:${k};--j:${j}"></i>`;
+  return `<i class="${k ? '' : 'a'}" style="--x:${i % 4 * 26}%;--y:${3 + (i >> 2) * 6}%;--zx:${j * 4.2}%;--zy:${k * 25 + 19.5}%;--k:${k};--j:${j}"></i>`;
 }).join('');
 
 const stelle = () => {
