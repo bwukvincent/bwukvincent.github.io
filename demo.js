@@ -39,13 +39,20 @@ const START = [
 ];
 const phase = () => ende ? 4 : gelernt === 3 && !frei && !geloest ? 1 : i < 3 ? 0 : i === 3 ? 2 : 3;
 
+// Neuer Stand leuchtet auf, sobald er im Bild ist. Auf dem Handy liegt er unter dem Auftrag.
+let blick;
+function betone(el, wie = 'frisch') {
+  blick?.disconnect();
+  if (!el) return;
+  blick = new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); el.classList.add(wie); } }, { threshold: .8 });
+  blick.observe(el);
+}
+
 function zeichne(fokus) {
   const p = phase(), f = FAELLE[i], tipp = frei && !gegen && !geloest;
   const text = ende ? 'Sie haben gelöst, das Programm hat gezählt. Freigegeben haben wieder Sie, und beim letzten Auftrag hatten Sie das letzte Wort.'
     : p === 1 ? (abgelehnt ? 'Dann bleibt alles, wie es war. Ohne Freigabe gibt es kein Smart-Tag.' : 'Dreimal derselbe Weg, das ist dem Programm aufgefallen. Jetzt entscheiden Sie: Soll daraus ein Smart-Tag für alle werden?') : sagt;
-  // Auf schmalen Bildschirmen liegt der Lösungsweg weiter unten, deshalb steht der Stand dort auch oben beim Text
-  const stand = gegen && !geloest && !ende ? balken(1, 'gegen') : geloest && i < 3 ? balken(gelernt, 'voll') : '';
-  anleitung.innerHTML = `<ol class="weg">${WEG.map((w, n) => `<li data-nr="${n + 1}" class="${n < p ? 'fertig' : n === p ? 'jetzt' : ''}" ${n === p ? 'aria-current="step"' : ''}>${w}</li>`).join('')}</ol><p class="sagt ${frisch ? 'frisch-kurz' : ''}" role="status">${text}${stand}</p>`;
+  anleitung.innerHTML = `<ol class="weg">${WEG.map((w, n) => `<li data-nr="${n + 1}" class="${n < p ? 'fertig' : n === p ? 'jetzt' : ''}" ${n === p ? 'aria-current="step"' : ''}>${w}</li>`).join('')}</ol><p class="sagt" role="status">${text}</p>`;
   const reihe = FAELLE.map((a, n) => {
     const ok = n < i || (n === i && geloest) || ende || p === 1 && n < 3;
     return `<li class="${ok ? 'ok' : ''} ${n === i && p !== 1 && !ende ? 'an' : ''}">${symbol(ok ? 'haken' : 'achtung')}<b>${a.nr}</b><small>${ok ? 'gelöst' : 'Preis weicht ab'}</small>${frei && !ok ? schild('Smart-Tag', farbe, 'tag') : ''}</li>`;
@@ -62,10 +69,11 @@ function zeichne(fokus) {
 <div class="feld fest farben" role="group" aria-label="Farbe des Smart-Tags"><span>${symbol('farbe')}Farbe</span><div>${FARBEN.map(([n, w], k) => `<button data-farbe="${k}" aria-label="${n}" aria-pressed="${k === farbe}" style="--tag:${w}"></button>`).join('')}</div>${schild('Smart-Tag', farbe)}</div><div class="knopf"><button class="go" data-tu="frei">${symbol('haken')}${abgelehnt ? 'Doch freigeben' : 'Freigeben'}</button>${abgelehnt ? '' : `<button data-tu="ab">${symbol('kreuz')}Ablehnen</button>`}</div>`;
   else mitte = `<h3 tabindex="-1" id="kopf">Auftrag ${f.nr}</h3><p class="melde ${geloest ? 'gut' : ''}">${geloest ? symbol('haken') + 'Gelöst, der Preis stimmt wieder' : symbol('achtung') + 'Fehler: Preis weicht ab'}</p>
 <p class="feld fest"><span>${symbol('kunde')}Kunde</span><b>${f.kunde}</b><i>Rahmenvertrag</i></p>${FELDER.map(feld).join('')}<div class="knopf">${geloest ? `<button class="go" data-tu="weiter">${i === 2 ? 'Was hat das Programm gelernt?' : i === 4 ? 'Fertig' : 'Nächster Auftrag'}${symbol('weiter')}</button>` : tipp && i === 4 ? `<button data-tu="gegen">${symbol('kreuz')}Smart-Tag passt hier nicht</button>` : ''}</div>`;
-  const merkt = `<h4>Gemerkter Lösungsweg</h4>${gelernt ? `<div class="stand ${frisch === 'weg' ? 'frisch' : ''}"><div class="lernt">Preis weicht ab${frei ? '</div>' + schild('Preisliste prüfen', farbe) : ': Preisliste prüfen</div>'}${balken(gelernt, 'voll')}<p>${frei ? 'Freigegeben. Das Smart-Tag erscheint jetzt bei gleichen Meldungen.' : `${gelernt} von 3 gleichen Lösungen`}</p></div>${gegen ? `<div class="einspruch ${frisch === 'gegen' ? 'frisch' : ''}"><b>${symbol('fahne')}Widerspruch notiert</b>${balken(1, 'gegen')}<p>1 von 3. Ein Smart-Tag lernt aus früheren Fällen und passt nicht immer. Nach drei Widersprüchen wird es neu geprüft.</p></div>` : ''}` : '<p>Noch keiner.</p>'}<p>Nicht gespeichert werden Werte, Kunden und wer es gelöst hat.</p>${frei ? `<h4 class="team">Weitere Smart-Tags im Team</h4>${FARBEN.map((_, k) => k).filter(k => k !== farbe).map((k, n) => schild(TEAM[n], k)).join('')}` : ''}`;
+  const merkt = `<h4>Gemerkter Lösungsweg</h4>${gelernt ? `<div class="stand ${frisch === 'weg' ? 'dazu' : ''}"><div class="lernt">Preis weicht ab${frei ? '</div>' + schild('Preisliste prüfen', farbe) : ': Preisliste prüfen</div>'}${balken(gelernt, 'voll')}<p>${frei ? 'Freigegeben. Das Smart-Tag erscheint jetzt bei gleichen Meldungen.' : `${gelernt} von 3 gleichen Lösungen`}</p></div>${gegen ? `<div class="einspruch ${frisch === 'gegen' ? 'dazu' : ''}"><b>${symbol('fahne')}Widerspruch notiert</b>${balken(1, 'gegen')}<p>1 von 3. Ein Smart-Tag lernt aus früheren Fällen und passt nicht immer. Nach drei Widersprüchen wird es neu geprüft.</p></div>` : ''}` : '<p>Noch keiner.</p>'}<p>Nicht gespeichert werden Werte, Kunden und wer es gelöst hat.</p>${frei ? `<h4 class="team">Weitere Smart-Tags im Team</h4>${FARBEN.map((_, k) => k).filter(k => k !== farbe).map((k, n) => schild(TEAM[n], k)).join('')}` : ''}`;
   spiel.style.setProperty('--tag', FARBEN[farbe][1]);
   spiel.innerHTML = `<div class="spiel"><div class="links"><h4>Fehlerliste</h4><ol class="reihe">${reihe}</ol></div><div class="fall">${mitte}</div><aside class="merkt">${merkt}</aside></div>`;
   frisch = false;
+  betone(spiel.querySelector('.dazu'));
   if (!fokus) return;
   spiel.querySelector(fokus)?.focus({ preventScroll: true });
   // Liegt der neue Auftrag oberhalb des Bildschirms (Handy), zurück nach oben
@@ -97,6 +105,32 @@ function feiere() {
   v.addEventListener('click', lande); addEventListener('keydown', lande);
 }
 
+// Beim allerersten Mal kommt der Zähler groß in die Mitte, füllt sich und fliegt an seinen Platz zurück
+let vorgestellt = false;
+function stelleVor() {
+  if (vorgestellt || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  vorgestellt = true;
+  const v = document.createElement('div');
+  v.className = 'schau'; v.setAttribute('aria-hidden', 'true');
+  v.innerHTML = `<div class="schau-karte"><span>Gemerkter Lösungsweg</span><b>Preis weicht ab: Preisliste prüfen</b>${balken(1, 'voll')}<span>1 von 3 gleichen Lösungen</span></div>`;
+  document.body.append(v);
+  const ziel = () => spiel.querySelector('.stand');
+  const karte = v.firstElementChild, k = karte.getBoundingClientRect();
+  const beim = z => { const r = z.getBoundingClientRect(); return `translate(${r.x + r.width / 2 - k.x - k.width / 2}px,${r.y + r.height / 2 - k.y - k.height / 2}px) scale(${r.width / k.width})`; };
+  betone(null); ziel().classList.remove('dazu');
+  karte.animate([{ transform: beim(ziel()), opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  let fertig = false;
+  const zurueck = () => {
+    if (fertig) return; fertig = true;
+    clearTimeout(uhr); removeEventListener('keydown', zurueck);
+    v.classList.add('weg');
+    const z = ziel(); if (!z) return v.remove();
+    karte.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .75 }, { transform: beim(z), opacity: 0 }], { duration: 550, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'both' }).onfinish = () => { v.remove(); betone(ziel(), 'da'); };
+  };
+  const uhr = setTimeout(zurueck, 2700);
+  v.addEventListener('click', zurueck); addEventListener('keydown', zurueck);
+}
+
 spiel.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const f = FAELLE[i], { feld, tu } = b.dataset;
@@ -107,7 +141,9 @@ spiel.addEventListener('click', e => {
       if (i < 3) { gelernt++; frisch = 'weg'; }
       if (i === 4) { if (!gegen) frisch = 'gegen'; gegen = true; }
       sagt = i === 0 ? 'Genau. Hier galt die Standardliste statt des Rahmenvertrags.' : i < 3 ? `Gelöst. Das war derselbe Weg zum ${i === 1 ? 'zweiten' : 'dritten'} Mal.` : i === 3 ? 'Ein Klick, ohne zu suchen und ohne jemanden zu fragen.' : 'Gelöst. Hier lag es am abgelaufenen Rabattcode. Das hätte das Smart-Tag allein nicht gefunden.';
-      return zeichne('[data-tu=weiter]');
+      zeichne('[data-tu=weiter]');
+      if (i === 0) stelleVor();
+      return;
     }
     falsch.add(feld);
     sagt = i === 4 && feld === 'liste' ? 'Die Preisliste stimmt hier schon. Das Smart-Tag passt also nicht.' : `${name(feld)} stimmt schon. Der Fehler liegt woanders.`;
