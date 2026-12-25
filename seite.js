@@ -28,6 +28,12 @@ addEventListener('scroll', stelle, { passive: true }); addEventListener('resize'
 new IntersectionObserver(([e]) => film.classList.toggle('sicht', e.isIntersecting)).observe(film);
 
 const sobald = (el, tu, anteil) => new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); tu(); } }, { threshold: anteil }).observe(el);
+// Leerer Rand über und unter dem Film, damit der Abstand zu den Nachbarn überall gleich ist
+{
+  const buehne = document.querySelector('.buehne'), innen = buehne.querySelector('.in');
+  const messen = () => buehne.parentNode.style.setProperty('--luft', Math.max(0, (buehne.clientHeight - innen.offsetHeight) / 2) + 'px');
+  messen(); new ResizeObserver(messen).observe(innen); addEventListener('resize', messen);
+}
 sobald(document.getElementById('zeit'), () => document.getElementById('zeit').classList.add('da'), .3);
 
 // Die kleinen Zeichnungen spielen ab, sobald sie zu sehen sind. Ein Klick oder Tipp spielt sie noch einmal ab.
