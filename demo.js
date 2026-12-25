@@ -20,14 +20,15 @@ const FORM = {
   stift: '<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>', haken: '<path d="m4 12.5 5.5 5.5L20 6.5"/>', achtung: '<path d="M12 3.5 2.5 20h19zM12 10v4.5M12 17.4v.1"/>',
   strich: '<path d="M6 12h12"/>', kreuz: '<path d="m6 6 12 12M18 6 6 18"/>', weiter: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   // Ein Symbol je Angabe, gleich in den Zeilen des Auftrags und im erkannten Lösungsweg
-  kunde: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>', artikel: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>', menge: '<path d="M9.5 4 7 20M17 4l-2.5 16M4.5 9h16M3.5 15h16"/>',
+  fahne: '<path d="M5 21.5V3.5M5 4.5h13l-2.5 4.25L18 13H5"/>', kunde: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>', artikel: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>', menge: '<path d="M9.5 4 7 20M17 4l-2.5 16M4.5 9h16M3.5 15h16"/>',
   liste: '<path d="M5 2.5h14v19H5zM15.2 8.6a4 4 0 1 0 0 6.8M8 11h5M8 13.2h5"/>', rabatt: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/>', adresse: '<path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/>',
   farbe: '<path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.2-1.1 1.8-2.3-.5-1.5.4-2.7 2-2.7H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 12v.1M10 7.7v.1M15 7.7v.1"/>',
 };
 const symbol = n => `<svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">${FORM[n]}</svg>`;
-let i, gelernt, frei, abgelehnt, geloest, falsch, gegen, sagt, ende, farbe = 0;
+let i, gelernt, frei, abgelehnt, geloest, falsch, gegen, frisch, sagt, ende, farbe = 0;
 const schild = (text, f, art = '') => `<span class="schild ${art}" style="--tag:${FARBEN[f][1]}"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><span>${text}</span></span>`;
 
+const balken = (n, art) => `<span class="punkte" role="img" aria-label="${n} von 3 ${art === 'voll' ? 'gleichen Lösungen' : 'Widersprüchen'}">${[0, 1, 2].map(k => `<i class="${k < n ? art : ''}"></i>`).join('')}</span>`;
 function neu() { i = 0; gelernt = 0; frei = abgelehnt = geloest = gegen = ende = false; falsch = new Set(); sagt = START[0]; }
 const START = [
   'Der Kunde hat einen Rahmenvertrag, trotzdem stimmt der Preis nicht. Welches Feld ist schuld? Korrigieren Sie es.',
@@ -42,7 +43,9 @@ function zeichne(fokus) {
   const p = phase(), f = FAELLE[i], tipp = frei && !gegen && !geloest;
   const text = ende ? 'Sie haben gelöst, das Programm hat gezählt. Freigegeben haben wieder Sie, und beim letzten Auftrag hatten Sie das letzte Wort.'
     : p === 1 ? (abgelehnt ? 'Dann bleibt alles, wie es war. Ohne Freigabe gibt es kein Smart-Tag.' : 'Dreimal derselbe Weg, das ist dem Programm aufgefallen. Jetzt entscheiden Sie: Soll daraus ein Smart-Tag für alle werden?') : sagt;
-  anleitung.innerHTML = `<ol class="weg">${WEG.map((w, n) => `<li data-nr="${n + 1}" class="${n < p ? 'fertig' : n === p ? 'jetzt' : ''}" ${n === p ? 'aria-current="step"' : ''}>${w}</li>`).join('')}</ol><p class="sagt" role="status">${text}</p>`;
+  // Auf schmalen Bildschirmen liegt der Lösungsweg weiter unten, deshalb steht der Stand dort auch oben beim Text
+  const stand = gegen && !geloest && !ende ? balken(1, 'gegen') : geloest && i < 3 ? balken(gelernt, 'voll') : '';
+  anleitung.innerHTML = `<ol class="weg">${WEG.map((w, n) => `<li data-nr="${n + 1}" class="${n < p ? 'fertig' : n === p ? 'jetzt' : ''}" ${n === p ? 'aria-current="step"' : ''}>${w}</li>`).join('')}</ol><p class="sagt ${frisch ? 'frisch-kurz' : ''}" role="status">${text}${stand}</p>`;
   const reihe = FAELLE.map((a, n) => {
     const ok = n < i || (n === i && geloest) || ende || p === 1 && n < 3;
     return `<li class="${ok ? 'ok' : ''} ${n === i && p !== 1 && !ende ? 'an' : ''}">${symbol(ok ? 'haken' : 'achtung')}<b>${a.nr}</b><small>${ok ? 'gelöst' : 'Preis weicht ab'}</small>${frei && !ok ? schild('Smart-Tag', farbe, 'tag') : ''}</li>`;
@@ -59,9 +62,10 @@ function zeichne(fokus) {
 <div class="feld fest farben" role="group" aria-label="Farbe des Smart-Tags"><span>${symbol('farbe')}Farbe</span><div>${FARBEN.map(([n, w], k) => `<button data-farbe="${k}" aria-label="${n}" aria-pressed="${k === farbe}" style="--tag:${w}"></button>`).join('')}</div>${schild('Smart-Tag', farbe)}</div><div class="knopf"><button class="go" data-tu="frei">${symbol('haken')}${abgelehnt ? 'Doch freigeben' : 'Freigeben'}</button>${abgelehnt ? '' : `<button data-tu="ab">${symbol('kreuz')}Ablehnen</button>`}</div>`;
   else mitte = `<h3 tabindex="-1" id="kopf">Auftrag ${f.nr}</h3><p class="melde ${geloest ? 'gut' : ''}">${geloest ? symbol('haken') + 'Gelöst, der Preis stimmt wieder' : symbol('achtung') + 'Fehler: Preis weicht ab'}</p>
 <p class="feld fest"><span>${symbol('kunde')}Kunde</span><b>${f.kunde}</b><i>Rahmenvertrag</i></p>${FELDER.map(feld).join('')}<div class="knopf">${geloest ? `<button class="go" data-tu="weiter">${i === 2 ? 'Was hat das Programm gelernt?' : i === 4 ? 'Fertig' : 'Nächster Auftrag'}${symbol('weiter')}</button>` : tipp && i === 4 ? `<button data-tu="gegen">${symbol('kreuz')}Smart-Tag passt hier nicht</button>` : ''}</div>`;
-  const merkt = `<h4>Gemerkter Lösungsweg</h4>${gelernt ? `<div class="lernt">Preis weicht ab${frei ? '</div>' + schild('Preisliste prüfen', farbe) : ': Preisliste prüfen</div>'}<div class="punkte" role="img" aria-label="${gelernt} von 3 Mal so gelöst">${[0, 1, 2].map(n => `<i class="${n < gelernt ? 'voll' : ''}"></i>`).join('')}</div><p>${frei ? 'Freigegeben. Das Smart-Tag erscheint jetzt bei gleichen Meldungen.' : `${gelernt} von 3 gleichen Lösungen`}</p>${gegen ? '<div class="punkte" role="img" aria-label="1 von 3 Widersprüchen"><i class="gegen"></i><i></i><i></i></div><p>1 von 3 Widersprüchen</p>' : ''}` : '<p>Noch keiner.</p>'}<p>Nicht gespeichert werden Werte, Kunden und wer es gelöst hat.</p>${frei ? `<h4 class="team">Weitere Smart-Tags im Team</h4>${FARBEN.map((_, k) => k).filter(k => k !== farbe).map((k, n) => schild(TEAM[n], k)).join('')}` : ''}`;
+  const merkt = `<h4>Gemerkter Lösungsweg</h4>${gelernt ? `<div class="stand ${frisch === 'weg' ? 'frisch' : ''}"><div class="lernt">Preis weicht ab${frei ? '</div>' + schild('Preisliste prüfen', farbe) : ': Preisliste prüfen</div>'}${balken(gelernt, 'voll')}<p>${frei ? 'Freigegeben. Das Smart-Tag erscheint jetzt bei gleichen Meldungen.' : `${gelernt} von 3 gleichen Lösungen`}</p></div>${gegen ? `<div class="einspruch ${frisch === 'gegen' ? 'frisch' : ''}"><b>${symbol('fahne')}Widerspruch notiert</b>${balken(1, 'gegen')}<p>1 von 3. Ein Smart-Tag lernt aus früheren Fällen und passt nicht immer. Nach drei Widersprüchen wird es neu geprüft.</p></div>` : ''}` : '<p>Noch keiner.</p>'}<p>Nicht gespeichert werden Werte, Kunden und wer es gelöst hat.</p>${frei ? `<h4 class="team">Weitere Smart-Tags im Team</h4>${FARBEN.map((_, k) => k).filter(k => k !== farbe).map((k, n) => schild(TEAM[n], k)).join('')}` : ''}`;
   spiel.style.setProperty('--tag', FARBEN[farbe][1]);
   spiel.innerHTML = `<div class="spiel"><div class="links"><h4>Fehlerliste</h4><ol class="reihe">${reihe}</ol></div><div class="fall">${mitte}</div><aside class="merkt">${merkt}</aside></div>`;
+  frisch = false;
   if (!fokus) return;
   spiel.querySelector(fokus)?.focus({ preventScroll: true });
   // Liegt der neue Auftrag oberhalb des Bildschirms (Handy), zurück nach oben
@@ -100,9 +104,9 @@ spiel.addEventListener('click', e => {
   if (feld) {
     if (feld === f.schuld) {
       geloest = true;
-      if (i < 3) gelernt++;
-      if (i === 4) gegen = true;
-      sagt = i === 0 ? 'Genau. Hier galt die Standardliste statt des Rahmenvertrags.' : i < 3 ? 'Gelöst.' : i === 3 ? 'Ein Klick, ohne zu suchen und ohne jemanden zu fragen.' : 'Gelöst. Hier lag es am abgelaufenen Rabattcode. Das hätte das Smart-Tag allein nicht gefunden.';
+      if (i < 3) { gelernt++; frisch = 'weg'; }
+      if (i === 4) { if (!gegen) frisch = 'gegen'; gegen = true; }
+      sagt = i === 0 ? 'Genau. Hier galt die Standardliste statt des Rahmenvertrags.' : i < 3 ? `Gelöst. Das war derselbe Weg zum ${i === 1 ? 'zweiten' : 'dritten'} Mal.` : i === 3 ? 'Ein Klick, ohne zu suchen und ohne jemanden zu fragen.' : 'Gelöst. Hier lag es am abgelaufenen Rabattcode. Das hätte das Smart-Tag allein nicht gefunden.';
       return zeichne('[data-tu=weiter]');
     }
     falsch.add(feld);
@@ -112,7 +116,7 @@ spiel.addEventListener('click', e => {
   if (tu === 'weiter') { if (i === 4) ende = true; else if (i !== 2) i++; geloest = false; falsch = new Set(); sagt = START[i]; }
   if (tu === 'frei') { frei = true; i = 3; sagt = START[3]; }
   if (tu === 'ab') { abgelehnt = true; return zeichne('[data-tu=frei]'); }
-  if (tu === 'gegen') { gegen = true; falsch.add('liste'); sagt = 'Notiert. Und woran liegt es wirklich?'; }
+  if (tu === 'gegen') { gegen = true; frisch = 'gegen'; falsch.add('liste'); sagt = 'Ihr Widerspruch ist notiert. Und woran liegt es wirklich?'; }
   if (tu === 'neu') neu();
   zeichne('#kopf');
   if (tu === 'frei') feiere();
