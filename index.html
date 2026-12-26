@@ -16,7 +16,7 @@
 <meta property="og:locale" content="de_DE">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=41">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -33,7 +33,7 @@
 <symbol id="i-tag" viewBox="0 0 16 16"><path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></symbol>
 </svg>
 <header class="kopf"><div class="in">
-<nav aria-label="Seite"><a href="#problem">Problem</a><a href="#demo">Demo</a><a href="#projekt">Projekt</a><a href="#person">Zu mir</a><a href="#kontakt">Kontakt</a></nav>
+<nav aria-label="Seite"><a href="#problem">Problem</a><a href="#demo">Demo</a><a href="#projekt">Projekt</a><a href="#applicanvas">Applicanvas</a><a href="#person">Zu mir</a><a href="#kontakt">Kontakt</a></nav>
 <h1>Vincent Laux</h1>
 <div class="schnur" id="schnur"><canvas aria-hidden="true"></canvas></div>
 <p class="note schnur-text"><span class="maus">Ziehen Sie an der Schnur.</span><span class="finger">Tippen Sie die Schnur an.</span></p>
@@ -146,6 +146,24 @@
 </dl>
 </div></section>
 
+<section class="band" id="applicanvas"><div class="in">
+<div class="idee">
+<h2>Mein zweites Projekt: Applicanvas</h2>
+<p class="sub">Meine Anschreiben lagen verstreut in Chats, Ordnern und Downloads. Ich wusste oft nicht mehr, welche Fassung die neueste war. Applicanvas ist ein großes Whiteboard, auf dem jede Firma, jede Stelle und jedes Dokument einen Platz hat.</p>
+<div class="merk" id="pinnwand" aria-hidden="true"><svg viewBox="0 0 150 130"><rect x="6" y="8" width="138" height="114" rx="7"/><g class="p-zettel" style="--s:0.5s;--wirr:translate(30px,22px) rotate(-28deg);--o:38px 42px"><rect class="" x="17" y="25" width="42" height="34" rx="4"/><path class="p-duenn"  d="M27 42H49M27 50H41"/></g><g class="p-zettel" style="--s:0.65s;--wirr:translate(-28px,34px) rotate(24deg);--o:112px 42px"><rect class="" x="91" y="25" width="42" height="34" rx="4"/><path class="p-duenn"  d="M101 42H123M101 50H115"/></g><g class="p-zettel" style="--s:0.8s;--wirr:translate(4px,-22px) rotate(-7deg);--o:75px 93px"><rect class="p-blau" x="54" y="76" width="42" height="34" rx="4"/><path class="p-duenn" stroke="#fff" d="M64 93H86M64 101H78"/></g><path class="m-zug p-faden" pathLength="1" style="--s:2.1s;--d:0.35s" d="M38 26Q75 42 112 26"/><path class="m-zug p-faden" pathLength="1" style="--s:2.4s;--d:0.35s" d="M38 26Q42 62 75 77"/><path class="m-zug p-faden" pathLength="1" style="--s:2.7s;--d:0.35s" d="M112 26Q108 62 75 77"/><circle class="p-pin" style="--s:1.55s" cx="38" cy="26" r="7"/><circle class="p-pin" style="--s:1.7s" cx="112" cy="26" r="7"/><circle class="p-pin" style="--s:1.85s" cx="75" cy="77" r="7"/></svg></div>
+</div>
+<p class="brett-text"><span class="maus">Schieben Sie die Firmen herum und klicken Sie auf eine Stelle.</span><span class="finger">Ziehen Sie eine Firma an ihrem Namen und tippen Sie auf eine Stelle.</span></p>
+<div class="brett" id="brett" lang="en"></div>
+<noscript><img src="applicanvas.webp" width="1440" height="690" loading="lazy" alt="Das Whiteboard von Applicanvas: ein Rahmen je Firma, darin die Stellen als Karten in der Farbe ihres Status, zwei Firmen liegen auf einem blauen Bereich"></noscript>
+<p class="note">Kleine Nachbildung der App. Firmen, Stellen und Unterlagen sind erfunden.</p>
+<dialog class="blatt" id="blatt" lang="en"></dialog>
+<dl class="liste">
+<div><dt>Meine Rolle</dt><dd>Ich habe Anforderungen, Datenmodell und Bedienung entschieden. Den Code hat Claude geschrieben, mit Python, FastAPI, SQLite und JavaScript.</dd></div>
+<div><dt>Eine Entscheidung</dt><dd>Die Angaben liegen in einer Datenbank, die PDFs bleiben normale Dateien. So komme ich auch ohne die App an meine Unterlagen.</dd></div>
+<div><dt>KI darin</dt><dd>Claude liest eine Anzeige und schlägt die Stelle über einen eigenen MCP-Server vor. Gespeichert wird sie erst, wenn ich sie geprüft habe.</dd></div>
+</dl>
+</div></section>
+
 <section class="band" id="person"><div class="in">
 <h2>Zu mir</h2>
 <ol class="orte">
@@ -164,7 +182,7 @@
 <h2 class="kann">Was ich mitbringe</h2>
 <dl class="liste">
 <div><dt>Programmieren</dt><dd>Java, Python, SQL, HTML, CSS und JavaScript. Dazu Grundlagen in Go und Haskell.</dd></div>
-<div><dt>KI</dt><dd>Ich entwickle mit KI-Assistenten wie Claude und prüfe, was sie liefern. Im Hochschulprojekt habe ich die Smart-Tags entworfen und an erfundenen Fällen gemessen, wie oft ihre Hinweise stimmen. Am Systemprompt des KI-Assistenten haben alle im Team mitgearbeitet, auch ich. In meiner eigenen App für Bewerbungen schlägt Claude über einen MCP-Server neue Stellen vor. Dazu Schulungen zu KI-Grundlagen, RAG und Vektordatenbanken.</dd></div>
+<div><dt>KI</dt><dd>Ich entwickle mit KI-Assistenten wie Claude und prüfe, was sie liefern. Im Hochschulprojekt habe ich die Smart-Tags entworfen und an erfundenen Fällen gemessen, wie oft ihre Hinweise stimmen. Am Systemprompt des KI-Assistenten haben alle im Team mitgearbeitet, auch ich. In Applicanvas schlägt Claude über einen MCP-Server neue Stellen vor. Dazu Schulungen zu KI-Grundlagen, RAG und Vektordatenbanken.</dd></div>
 <div><dt>Werkzeuge</dt><dd>Git, GitHub, Docker, Docker Compose, Jira und CI/CD mit Jenkins und SonarQube.</dd></div>
 <div><dt>Vermitteln</dt><dd>Anforderungen klären, Prioritäten setzen und zwischen Fachbereich und Entwicklung übersetzen. Das habe ich als Product Owner gelernt.</dd></div>
 <div><dt>Projektarbeit</dt><dd>Scrum, Requirements Engineering und Risikomanagement.</dd></div>
@@ -178,7 +196,8 @@
 <p class="profile"><a href="https://www.linkedin.com/in/vincentlaux/"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a> <a href="https://github.com/bwukvincent"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></p>
 <p class="note">Stand: Dezember 2026</p>
 </div></footer>
-<script src="seite.js?v=37"></script>
+<script src="seite.js?v=41"></script>
 <script src="demo.js?v=37"></script>
+<script src="board.js?v=41"></script>
 </body>
 </html>

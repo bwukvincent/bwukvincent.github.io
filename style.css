@@ -214,7 +214,7 @@ button.feld:not(:disabled):hover>i{border-color:var(--blue);background:var(--blu
 /* Smart-Tag im Text und in den Bildern, ueberall gleich */
 .st{color:var(--blue)}.feld .ic{margin-right:0}
 .buendel .chip{display:table;margin-top:4px;padding:3px 9px;border-radius:4px;background:var(--blue);color:#fff}
-#projekt,#demo,#idee{--luecke:clamp(20px,3vw,44px)}
+#projekt,#demo,#idee,#applicanvas{--luecke:clamp(20px,3vw,44px)}
 .weg-zeit{position:relative;margin-top:var(--ab)}
 .weg-zeit ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px var(--luecke)}
 .weg-zeit::before{content:"";position:absolute;left:10px;right:calc((100% - 3*var(--luecke))/4 - 10px);top:calc(1.5em + 18px);height:4px;background:var(--blue);transform-origin:left top;transition:transform 1.6s cubic-bezier(.5,0,.2,1)}
@@ -224,6 +224,45 @@ button.feld:not(:disabled):hover>i{border-color:var(--blue);background:var(--blu
 .js .weg-zeit:not(.da)::before{transform:scaleX(0)}.js .weg-zeit:not(.da) li::before{scale:0}
 .weg-zeit li{position:relative}.weg-zeit time{display:block;height:1.5em;margin-bottom:46px;white-space:nowrap;color:var(--blue);font-weight:700}.weg-zeit h3{margin:4px 0 8px}
 main .liste dd{max-width:72ch}
+/* Applicanvas */
+/* Pinnwand-Symbole */
+.p-pin{fill:var(--blue);stroke:#e6e8e7;stroke-width:2.5}.p-blau{fill:var(--blue)!important;stroke:var(--blue)}.p-duenn{stroke-width:3}.p-faden{stroke:var(--blue);stroke-width:3.5}
+.js .merk:not(.an) :is(.p-pin,.p-spaet){opacity:0}
+.merk.an .p-pin{animation:p-pin .4s var(--s) both cubic-bezier(.5,0,.9,.6)}@keyframes p-pin{0%{transform:translateY(-46px);opacity:0}15%{opacity:1}70%{transform:none}84%{transform:translateY(-5px)}100%{transform:none}}
+.p-zettel{transform-origin:var(--o)}.js .merk:not(.an) .p-zettel{transform:var(--wirr)}
+.merk.an .p-zettel{animation:p-zettel .75s var(--s) both cubic-bezier(.3,.8,.3,1.2)}@keyframes p-zettel{0%{transform:var(--wirr)}100%{transform:none}}
+.brett-text{margin-top:var(--ab);font-weight:700}
+#applicanvas noscript img{display:block;width:100%;height:auto;margin-top:18px;border-radius:14px}#applicanvas .note{margin-top:12px}
+html:not(.js) :is(.brett,.brett-text){display:none}
+.brett,.blatt{--grund:#e9eef7;--tinte:#24304f;--leise:#56617c;--rand:#a3aec5;--licht:#eef2fa;color:var(--tinte)}
+.brett{position:relative;isolation:isolate;overflow:hidden;height:580px;margin-top:18px;border-radius:14px;background:var(--grund) radial-gradient(#c3cde0 1.3px,#0000 1.4px) 0 0/22px 22px;font-size:var(--klein);line-height:1.3;user-select:none;-webkit-user-select:none}
+.brett button{min-height:0;border:0;padding:0;font-size:inherit;line-height:inherit;text-align:left;color:inherit;background:none}
+.brett :focus-visible,.blatt :focus-visible{outline-color:#2a62d8;outline-offset:2px}
+.b-leiste{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:12px;padding:5px 6px 5px 20px;border-radius:99px;background:#fff;box-shadow:0 2px 8px #24304f26}.b-leiste b{font-stretch:125%;font-weight:800}
+.brett .b-rund,.blatt .b-rund{display:grid;place-content:center;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--licht);color:var(--tinte)}:is(.brett,.blatt) .b-rund:hover{background:#dbe4f5}
+.b-rund svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.b-bereich,.b-firma{position:absolute;left:0;top:0;cursor:grab}.brett.zieht *{cursor:grabbing!important}
+.b-bereich{border-radius:18px;background:#cfdffc}.b-firma{z-index:1;padding:0 9px 9px;border-radius:10px;background:#fbfcfe;box-shadow:0 1px 5px #24304f26;transition:box-shadow .15s}
+.b-firma.zieht{box-shadow:0 12px 28px #24304f4d}.brett.ordnet :is(.b-firma,.b-bereich){transition:transform .4s cubic-bezier(.3,.8,.3,1)}
+.brett .b-griff{display:block;width:100%;padding:12px 6px 9px;font-weight:800;cursor:inherit;touch-action:none}.b-bereich .b-griff{padding:16px 18px 14px;border-radius:18px}.brett .b-griff:hover{background:none}
+.brett .b-stelle{display:block;width:100%;padding:9px 12px 10px;border-radius:6px;cursor:pointer;font-weight:600}.b-stelle+.b-stelle{margin-top:7px}.b-stelle b{display:block;font-weight:700}.b-stelle span{display:block;margin-top:4px;font-size:.9em}
+.brett .b-stelle:hover{filter:brightness(.96)}.b-stelle.gewaehlt{box-shadow:0 0 0 3px #2a62d8}
+.brett .idea{background:#e4dafb;color:#3f2f77}.brett .ready{background:#ffd98a;color:#4d3200}.brett .sent{background:#a9cbff;color:#0f2f6b}.brett .interview{background:#a9e2b4;color:#0d4520}.brett .rejected{background:#e6ebf2;color:#59637a}
+.b-tafel{position:absolute;z-index:9999;inset:0 0 0 auto;width:min(440px,100%);overflow-y:auto;padding:16px 22px 22px;background:#fff;box-shadow:-6px 0 24px #24304f26;user-select:text;-webkit-user-select:text;animation:b-tafel .22s both ease-out}@keyframes b-tafel{0%{transform:translateX(40px);opacity:0}100%{transform:none;opacity:1}}
+.b-tafel[hidden]{display:none}.b-tafel h3{margin:12px 0 6px;font-size:var(--text);font-weight:800}.b-tafel h4{margin:20px 0 8px}.b-tafel p{line-height:1.5}
+.b-feld{display:block;margin-top:14px;font-weight:700}.b-feld select{display:block;width:100%;min-height:44px;margin-top:5px;padding:0 10px;font:inherit;font-weight:500;color:inherit;background:#fff;border:1px solid var(--rand);border-radius:6px}
+.b-paar{display:grid;grid-template-columns:1fr 1fr;gap:14px}.brett .b-pdf{cursor:zoom-in}.brett .b-pdf:hover{background:none}.b-bild{display:block;margin-top:5px;padding:9px;background:var(--licht);border-top:4px solid var(--rand);transition:background .15s}.b-pdf:hover .b-bild{background:#dbe4f5}
+/* Seite im A4-Format, Schrift wächst mit der Breite */
+.seite{container-type:inline-size;position:relative;aspect-ratio:210/297;overflow:hidden;background:#fff;color:#1c2333;box-shadow:0 1px 4px #24304f40;font-weight:400}
+.seite>*{margin-inline:9cqw;font-size:2.35cqw;line-height:1.5}.seite p+p{margin-top:0}.seite h3+p~p:not(.s-schrift,.s-fuss){margin-top:2.6cqw}
+.seite>.s-kopf{margin-top:8cqw;font-size:4.6cqw;font-weight:800}.seite>.s-an{margin-top:7cqw!important;font-weight:700}.seite>h3{margin:7cqw 9cqw 3.5cqw;font-size:3cqw;font-weight:800}
+.seite>.s-schrift{margin-top:3cqw;font-size:4.2cqw;font-style:italic;color:#2a4a94}.seite>.s-fuss{position:absolute;bottom:4cqw;margin-top:0!important;font-size:1.8cqw;color:#6a7285}
+.s-block{padding-top:4.5cqw}.s-block h4{margin:0 0 1cqw;padding-bottom:.6cqw;border-bottom:.3cqw solid #24304f;font-size:2.7cqw;font-weight:800}.s-block p{font-size:2.35cqw;line-height:1.5}
+.blatt{width:min(760px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:12px;background:#dfe5f0;overflow-y:auto;overscroll-behavior:contain}.blatt::backdrop{background:#17191a99}
+.blatt-kopf{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:14px;padding:8px 10px 8px 18px;background:#fff;border-bottom:1px solid var(--rand);font-size:var(--klein)}.blatt-kopf b{flex:1;overflow-wrap:anywhere;line-height:1.25}.blatt-kopf span{color:var(--leise);white-space:nowrap}
+.blatt .seite{margin:20px clamp(10px,4vw,36px)}
+@media(max-width:720px){.brett.schmal{line-height:1.25}.brett.schmal .b-firma{padding:0 6px 6px}.brett.schmal .b-stelle{padding:8px 9px 9px}.brett.schmal .b-griff{min-height:44px}.b-bereich .b-griff{padding:11px 12px}.b-tafel{padding:14px 16px 20px}
+.blatt .seite{aspect-ratio:auto;padding-bottom:20px}.blatt .seite>*,.blatt .s-block p{font-size:15px}.blatt .seite>*{margin-inline:18px}.blatt .seite>.s-kopf{margin-top:20px;font-size:22px}.blatt .seite>h3{margin:22px 18px 12px;font-size:17px}.blatt .seite>.s-an{margin-top:18px!important}.blatt .seite h3+p~p:not(.s-schrift,.s-fuss){margin-top:12px}.blatt .seite>.s-schrift{margin-top:12px;font-size:20px}.blatt .seite>.s-fuss{position:static;margin-top:22px!important;font-size:13px}.blatt .s-block{padding-top:16px}.blatt .s-block h4{font-size:16px;margin-bottom:5px;border-width:1px}}
 /* Zu mir */
 .orte{list-style:none;padding:0;margin-top:28px}
 .orte li{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,3fr);gap:8px 24px;padding:14px 0;border-top:1px solid var(--line)}

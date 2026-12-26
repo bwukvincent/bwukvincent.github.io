@@ -37,7 +37,7 @@ const sobald = (el, tu, anteil) => new IntersectionObserver((es, o) => { if (es.
 sobald(document.getElementById('zeit'), () => document.getElementById('zeit').classList.add('da'), .3);
 
 // Die kleinen Zeichnungen spielen ab, sobald sie zu sehen sind. Ein Klick oder Tipp spielt sie noch einmal ab.
-for (const id of ['wandel', 'merk', 'anhaenger']) {
+for (const id of ['wandel', 'merk', 'anhaenger', 'pinnwand']) {
   const bild = document.getElementById(id);
   sobald(bild, () => bild.classList.add('an'), .9);
   bild.addEventListener('click', () => { bild.classList.remove('an'); bild.getBoundingClientRect(); bild.classList.add('an'); });
