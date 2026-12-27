@@ -46,7 +46,7 @@ canvas{display:block;width:100%;height:100%}
 
 /* Film */
 /* Der Film steht mittig im Fenster. --luft (seite.js) ist der leere Rand darüber und darunter; er zählt zum Abstand. */
-.js .film{height:460vh;--zug:min(0px,var(--ab) - var(--luft,0px));margin-block:var(--zug);scroll-margin-top:-80px;pointer-events:none}.film .in>*{pointer-events:auto}
+.js .film{height:410vh;--zug:min(0px,var(--ab) - var(--luft,0px));margin-block:var(--zug);scroll-margin-top:-80px;pointer-events:none}.film .in>*{pointer-events:auto}
 .buehne{padding:clamp(32px,5vw,60px) max(5vw,16px)}
 .js .buehne{position:sticky;top:0;height:100vh;height:100svh;display:grid;align-items:center;overflow:clip}
 .buehne .in{width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px clamp(24px,5vw,72px);align-items:center}

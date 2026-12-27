@@ -19,9 +19,11 @@ film.querySelector('.striche').innerHTML = ziele.map((_, i) => {
   return `<i class="${k ? '' : 'a'}" style="--x:${i % 4 * 26}%;--y:${3 + (i >> 2) * 6}%;--zx:${j * 4.2}%;--zy:${k * 25 + 19.5}%;--k:${k};--j:${j}"></i>`;
 }).join('');
 
+// Scrollweg in Bildschirmhöhen (%): Die Fenster kommen schon nach 40, jeder weitere Schritt bekommt 90. Summe + 100 = Höhe von .film in style.css
+const AB = [40, 130, 220], WEG = 310;
 const stelle = () => {
   const r = film.getBoundingClientRect(), weg = r.height - innerHeight;
-  const step = Math.max(0, Math.min(3, Math.floor(-r.top / weg * 4)));
+  const step = AB.filter(a => -r.top / weg * WEG >= a).length;
   if (buehne.dataset.step !== String(step)) buehne.dataset.step = step;
 };
 addEventListener('scroll', stelle, { passive: true }); addEventListener('resize', stelle); stelle();
