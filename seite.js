@@ -1,15 +1,16 @@
 // Bewegung auf der Seite: Einblenden, Zahlen, Scroll-Film. Ohne JavaScript bleibt alles lesbar.
 {
+const EN = document.documentElement.lang === 'en', tx = (de, en) => EN ? en : de; // Beide Sprachen nutzen dieselben Skripte
 const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const film = document.querySelector('.film'), buehne = film.querySelector('.buehne');
 
 // Zeilen des nachgebauten Altsystems, doppelt, damit die Schleife nahtlos ist
-const MELDUNG = ['Preis weicht ab', 'Lieferadresse unvollständig', 'Artikelnummer unbekannt', 'Menge nicht lieferbar'];
+const MELDUNG = [tx('Preis weicht ab', 'Price mismatch'), tx('Lieferadresse unvollständig', 'Delivery address incomplete'), tx('Artikelnummer unbekannt', 'Item number unknown'), tx('Menge nicht lieferbar', 'Quantity not available')];
 const ziele = [24, 18, 14, 8].flatMap((n, k) => Array(n).fill(k)), misch = i => ziele[i * 27 % 64];
-const zeilen = ziele.map((_, i) => `<div class="alt-zeile"><span>A-${20417 + i * 7}</span><span>${1 + i * 5 % 9}</span><span>${MELDUNG[misch(i)]}</span><span>offen</span></div>`).join('');
+const zeilen = ziele.map((_, i) => `<div class="alt-zeile"><span>A-${20417 + i * 7}</span><span>${1 + i * 5 % 9}</span><span>${MELDUNG[misch(i)]}</span><span>${tx('offen', 'open')}</span></div>`).join('');
 document.getElementById('alt-zeilen').innerHTML = zeilen + zeilen;
 
-film.querySelector('.pops').innerHTML = [['Auftrag', 'Nummer', 'Datum', 'Herkunft'], ['Positionen', 'Artikel', 'Menge', 'Einheit'], ['Kunde', 'Name', 'Gruppe', 'Vertrag'], ['Konditionen', 'Preisliste', 'Rabatt', 'Gültig ab'], ['Versand', 'Adresse', 'Lager', 'Termin']]
+film.querySelector('.pops').innerHTML = tx([['Auftrag', 'Nummer', 'Datum', 'Herkunft'], ['Positionen', 'Artikel', 'Menge', 'Einheit'], ['Kunde', 'Name', 'Gruppe', 'Vertrag'], ['Konditionen', 'Preisliste', 'Rabatt', 'Gültig ab'], ['Versand', 'Adresse', 'Lager', 'Termin']], [['Order', 'Number', 'Date', 'Origin'], ['Items', 'Item', 'Quantity', 'Unit'], ['Customer', 'Name', 'Group', 'Contract'], ['Terms', 'Price list', 'Discount', 'Valid from'], ['Shipping', 'Address', 'Warehouse', 'Date']])
   .map(([titel, ...felder], k) => `<div class="pop" style="--k:${k}"><div class="alt-kopf"><span>${titel}</span><i></i><i></i></div>${felder.map(f => `<p><span>${f}</span><i></i></p>`).join('')}</div>`).join('');
 
 // 64 Striche, einer je Fehler. Jeder kennt seinen Platz im Durcheinander und in der Reihe seiner Ursache
@@ -43,6 +44,17 @@ for (const id of ['wandel', 'merk', 'anhaenger', 'pinnwand']) {
   const bild = document.getElementById(id);
   sobald(bild, () => bild.classList.add('an'), .9);
   bild.addEventListener('click', () => { bild.classList.remove('an'); bild.getBoundingClientRect(); bild.classList.add('an'); });
+}
+
+// Sprachschalter: Der Knopf gleitet hinüber, dann öffnet sich die andere Fassung
+{
+  const schalter = document.querySelector('.sprache'), ziel = schalter.querySelector('a:not([aria-current])');
+  if (location.protocol === 'file:') ziel.href += 'index.html'; // Vom Rechner geöffnet gibt es keine Startdatei je Ordner
+  ziel.addEventListener('click', e => {
+    if (ruhig || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); schalter.classList.add('gleitet'); setTimeout(() => { location.href = ziel.href; }, 220);
+  });
+  addEventListener('pageshow', () => schalter.classList.remove('gleitet'));
 }
 
 // ---------- Schnur: ordnet verstreute Striche in eine Reihe ----------
@@ -136,9 +148,9 @@ const schnur = {
     const kasten = (x, y, b, h, hoch = true, farbe = GRAU) => { f(x, y, b, h, hoch ? '#f7f9fa' : '#75828a'); f(x + 1, y + 1, b - 1, h - 1, hoch ? '#75828a' : '#f7f9fa'); f(x + 1, y + 1, b - 2, h - 2, farbe); };
     const quer = (y, h, oben, unten) => { const v = g.createLinearGradient(0, y, 0, y + h); v.addColorStop(0, oben); v.addColorStop(1, unten); f(4, y, w - 8, h, v); };
     f(0, 0, w, h, '#5d6367'); f(0, 0, w - 2, h - 2, '#f2f4f5'); f(2, 2, w - 4, h - 4, GRAU);
-    const v = g.createLinearGradient(0, 0, w, 0); v.addColorStop(0, DUNKEL); v.addColorStop(1, '#8ea3ab'); f(4, 4, w - 8, 27, v); t('Auftragsverwaltung 4.2', 12, 22, '#fff', 'bold 14px');
+    const v = g.createLinearGradient(0, 0, w, 0); v.addColorStop(0, DUNKEL); v.addColorStop(1, '#8ea3ab'); f(4, 4, w - 8, 27, v); t(tx('Auftragsverwaltung 4.2', 'Order Management 4.2'), 12, 22, '#fff', 'bold 14px');
     for (let k = 0; k < 3; k++) kasten(w - 26 - k * 21, 9, 18, 17);
-    t('Datei   Bearbeiten   Ansicht   Fenster   ?', 12, 49);
+    t(tx('Datei   Bearbeiten   Ansicht   Fenster   ?', 'File   Edit   View   Window   ?'), 12, 49);
     // Befehlsfeld und Knopfleiste
     quer(57, 34, '#dfe6ea', '#b9c5cd'); f(4, 90, w - 8, 1, '#8b99a2');
     kreis(21, 74, 9, '#3f9a4a', '#256b2e'); strich('#fff', 2.2, [16.5, 74], [20, 78], [26, 70]);
@@ -153,10 +165,10 @@ const schnur = {
     if (w > 340) { luecke(); f(x + 3, 65, 12, 6, '#fff'); f(x, 70, 18, 9, '#7a868d'); f(x + 3, 76, 12, 6, '#fff'); x += 28; kreis(x + 7, 72, 6, '#e8f1f7', '#46555e'); strich('#46555e', 2.6, [x + 11.5, 76.5], [x + 17, 82]); x += 30; }
     if (!eng) { luecke(); for (let k = 0; k < 4; k++) { f(x, 66, 13, 16, '#fff'); g.strokeStyle = '#75828a'; g.lineWidth = 1; g.strokeRect(x + .5, 66.5, 13, 16); g.fillStyle = '#3d62a8'; g.beginPath(); if (k < 2) { g.moveTo(x + 7, 70); g.lineTo(x + 11, 75); g.lineTo(x + 3, 75); } else { g.moveTo(x + 7, 78); g.lineTo(x + 11, 73); g.lineTo(x + 3, 73); } g.fill(); if (k % 3 === 0) f(x + 3, k ? 79 : 68, 8, 1.5, '#3d62a8'); x += 23; } }
     // Titelzeile und Funktionen
-    quer(91, 32, '#e9eef1', '#d3dce1'); t('Fehlerliste anzeigen', 12, 113, '#23343c', 'bold 18px');
-    x = 8; for (const s of eng ? ['Anzeigen', 'Ändern', 'Protokoll'] : ['Anzeigen', 'Ändern', 'Protokoll', 'Sortieren', 'Filtern', 'Summe']) { g.font = '14px Tahoma,Verdana,sans-serif'; const b = g.measureText(s).width + 20; kasten(x, 126, b, 24); t(s, x + 10, 143); x += b + 5; }
+    quer(91, 32, '#e9eef1', '#d3dce1'); t(tx('Fehlerliste anzeigen', 'Display error list'), 12, 113, '#23343c', 'bold 18px');
+    x = 8; for (const s of tx(['Anzeigen', 'Ändern', 'Protokoll', 'Sortieren', 'Filtern', 'Summe'], ['Display', 'Change', 'Log', 'Sort', 'Filter', 'Total']).slice(0, eng ? 3 : 6)) { g.font = '14px Tahoma,Verdana,sans-serif'; const b = g.measureText(s).width + 20; kasten(x, 126, b, 24); t(s, x + 10, 143); x += b + 5; }
     const o = 155, u = h - 32;
-    if (L) { kasten(4, o, L - 4, u - o, false, BLATT); ['Fehlerliste', 'Auftrag', 'Positionen', 'Kunde', 'Konditionen', 'Versand'].forEach((s, k) => { const y = o + 7 + k * 26; if (!k) f(28, y - 2, L - 32, 22, '#ffd27a'); f(11, y + 3, 14, 11, '#e8b84a'); f(11, y + 1, 7, 3, '#c99a2e'); t(s, 33, y + 14); }); }
+    if (L) { kasten(4, o, L - 4, u - o, false, BLATT); tx(['Fehlerliste', 'Auftrag', 'Positionen', 'Kunde', 'Konditionen', 'Versand'], ['Error list', 'Order', 'Items', 'Customer', 'Terms', 'Shipping']).forEach((s, k) => { const y = o + 7 + k * 26; if (!k) f(28, y - 2, L - 32, 22, '#ffd27a'); f(11, y + 3, 14, 11, '#e8b84a'); f(11, y + 1, 7, 3, '#c99a2e'); t(s, 33, y + 14); }); }
     const l = L ? L + 3 : 4; kasten(l, o, R - l + 1, u - o, false, BLATT);
     const s = (eng ? [20, 88, 124, R - l - 76] : [24, 118, 168, R - l - 100]).map(x => x + l + 2), ende = R - 18;
     const passt = (n, breit) => { while (g.measureText(n).width > breit) n = n.slice(0, -1); return n; };
@@ -167,12 +179,12 @@ const schnur = {
       f(a, y + 24, ende - a, 1, LINIE);
       const m = s[3] + (eng ? 11 : 14); f(m - 7, y + 5, 42, 14, '#5b666c'); kreis(m, y + 12, 4.6, '#e23b2e'); kreis(m + 14, y + 12, 4.6, '#8a8f78'); kreis(m + 28, y + 12, 4.6, '#7b8f7e');
     }
-    kasten(l + 2, o + 2, s[0] - l - 2, 25); s.forEach((x, i) => { f(x - 1, o + 2, 1, u - o, LINIE); kasten(x, o + 2, (s[i + 1] ?? ende) - x, 25, true, '#b7c6d1'); t(['Auftrag', 'Pos', 'Meldung', 'Status'][i], x + 6, o + 19, INK, 'bold 14px'); });
+    kasten(l + 2, o + 2, s[0] - l - 2, 25); s.forEach((x, i) => { f(x - 1, o + 2, 1, u - o, LINIE); kasten(x, o + 2, (s[i + 1] ?? ende) - x, 25, true, '#b7c6d1'); t(tx(['Auftrag', 'Pos', 'Meldung', 'Status'], ['Order', 'Item', 'Message', 'Status'])[i], x + 6, o + 19, INK, 'bold 14px'); });
     g.restore();
     // Bildlaufleiste und Statuszeile
     f(ende, o + 1, 17, u - o - 2, '#dde0e1'); kasten(ende, o + 1, 17, 17); kasten(ende, u - 18, 17, 17); kasten(ende, o + 24, 17, 54);
     g.fillStyle = INK; for (const [y, r] of [[o + 7, 1], [u - 8, -1]]) { g.beginPath(); g.moveTo(ende + 8.5, y); g.lineTo(ende + 13, y + 5 * r); g.lineTo(ende + 4, y + 5 * r); g.fill(); }
-    const rest = eng ? 0 : 156; kasten(4, h - 28, w - 9 - rest, 23, false); kreis(17, h - 16.5, 6.5, '#3f9a4a'); strich('#fff', 1.8, [13.5, h - 16.5], [16, h - 14], [20.5, h - 19]); t('64 Fehler gefunden', 30, h - 12);
+    const rest = eng ? 0 : 156; kasten(4, h - 28, w - 9 - rest, 23, false); kreis(17, h - 16.5, 6.5, '#3f9a4a'); strich('#fff', 1.8, [13.5, h - 16.5], [16, h - 14], [20.5, h - 19]); t(tx('64 Fehler gefunden', '64 errors found'), 30, h - 12);
     if (!eng) { kasten(w - 158, h - 28, 96, 23, false); t('AV1 (1) 100', w - 151, h - 12); kasten(w - 59, h - 28, 54, 23, false); t('INS', w - 51, h - 12); }
   }
   const fertig = () => { if (weg) return; weg = true; clearTimeout(uhr); box.classList.remove('bedeckt'); schild.hidden = true; };
